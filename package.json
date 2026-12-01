@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-karla-vizone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio estático de Product Designer — build dos .md para docs/",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:rascunho": "node scripts/build.js --rascunho"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12"
+  }
+}
