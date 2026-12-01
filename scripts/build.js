@@ -19,7 +19,7 @@ const DIR_TEMPLATES = path.join(RAIZ, "templates");
 const DIR_ASSETS = path.join(RAIZ, "assets");
 const DIR_DOCS = path.join(RAIZ, "docs");
 
-const SITE_URL = "https://kvizone.github.io/karla-vizone/";
+const SITE_URL = "https://www.prismo.space/karla-vizone/";
 
 // Ordem dos cases (define o "próximo case" no fim de cada página)
 const ORDEM_CASES = ["pops", "design-system", "gerenciador-ia", "trilha-key-user", "mabu", "picking-panic"];
