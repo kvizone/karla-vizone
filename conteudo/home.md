@@ -25,7 +25,7 @@ Tags: Pesquisa · IA aplicada · Produto interno
 
 ### Padronizar sem time de UX
 Um design system que serve à marca, ao site, ao novo WMS e também à IA que produz conteúdo.
-**[preencher: nº de componentes] componentes, 60+ modelos com guia pra IA** [confirmar]
+**97 componentes, 99 modelos com guia pra IA**
 Tags: Design system · Marca · IA
 [imagem: página de componentes no Figma]
 → cases/design-system.html

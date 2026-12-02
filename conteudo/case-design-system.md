@@ -2,7 +2,8 @@
 titulo: Padronizar sem time de UX
 subtitulo: Um design system que serve à marca, ao site, ao novo WMS e também à IA que produz conteúdo
 tags: [Design system, Marca, IA]
-numero_destaque: 60+ modelos com guia pra pessoas e IA [confirmar]
+numero_destaque: 97 componentes e 99 modelos com guia pra pessoas e IA
+capa: assets/images/ds-claro-escuro.jpg
 papel: Única designer. Defini os padrões, desenhei os componentes e escrevi os guias.
 empresa: e-Ship, software de gestão de armazém (WMS)
 periodo: out. 2025 a hoje
@@ -31,18 +32,26 @@ Nada conversava entre si. A mesma marca aparecia com cores, fontes e componentes
 4. **Criei modelos com guia pra pessoas e pra IA.** Cada modelo vem com orientações escritas pra que tanto uma pessoa quanto uma IA consigam produzir dentro do padrão.
 5. **Preparei a chegada no novo WMS,** levando os padrões pras interfaces em que atuo.
 
-## Modelos criados [confirmar números]
+## Modelos criados
 
 | Entrega | Quantidade |
 | --- | --- |
-| Carrosséis de redes sociais (e-Ship) | 20 modelos |
-| Capas de reels | 10 modelos |
-| Stories (SHL) | 13 modelos |
-| Carrosséis (SHL) | 7 modelos |
-| Blog | 3 modelos |
-| E-mail marketing | 3 modelos |
-| Apresentações | [preencher] |
-| Páginas do site | 17 páginas |
+| Componentes de interface | 97, com 468 variações |
+| Tokens de cor | 107, com valor claro e escuro |
+| Estilos de texto | 53 |
+| Apresentações | 35 modelos de slide |
+| Redes e-Ship | 20 carrosséis e 10 capas de reels |
+| Redes SHL | 13 stories, 7 carrosséis e 8 capas de reels |
+| Blog e e-mail | 3 modelos de cada |
+| Manuais de marca | 33 páginas (22 e-Ship, 11 SHL) |
+| Site | 17 páginas no WordPress, 8 redesenhadas no Figma |
+
+![Quadro de movimentações montado com os componentes](../assets/images/ds-quadro.jpg)
+![Gráficos com cores testadas pra daltonismo](../assets/images/ds-graficos.jpg)
+
+![Carrossel e-Ship com dado em destaque](../assets/images/post-memoria.jpg)
+![Carrossel e-Ship sobre WMS](../assets/images/post-wms.jpg)
+![Story da SHL](../assets/images/story-shl.jpg)
 
 ## Decisões
 
@@ -74,8 +83,9 @@ Nada conversava entre si. A mesma marca aparecia com cores, fontes e componentes
 ## Resultado
 
 [imagem: antes e depois de uma peça ou página]
-- 17 páginas do site redesenhadas. [confirmar]
-- Mais de 60 modelos com guia, prontos pra pessoas e IA. [confirmar]
+- 97 componentes, 107 tokens de cor e 53 estilos de texto, em claro e escuro.
+- 99 modelos de conteúdo com guia, prontos pra pessoas e IA.
+- 17 páginas novas no site, 8 delas redesenhadas no Figma.
 - Plataforma de cursos e página de novidades navegáveis, no padrão novo.
 - [preencher: tempo pra produzir uma peça antes e depois, se tiver]
 

@@ -68,10 +68,10 @@ function marcacoes(html) {
 function limparPendencias(html) {
   if (RASCUNHO) return html;
   const tem = /\[(preencher|imagem|exemplo)/i;
+  html = html.replace(/<div class="decision-row">(?:(?!<\/div>)[\s\S])*<\/div>/g, (m) => (tem.test(m) ? "" : m));
   html = html.replace(/<li>(?:(?!<\/li>)[\s\S])*<\/li>/g, (m) => (tem.test(m) ? "" : m));
   html = html.replace(/<p>(?:(?!<\/p>)[\s\S])*<\/p>/g, (m) => (tem.test(m) ? "" : m));
   html = html.replace(/<tr>(?:(?!<\/tr>)[\s\S])*<\/tr>/g, (m) => (tem.test(m) ? "" : m));
-  html = html.replace(/<div class="decision-row">(?:(?!<\/div>)[\s\S])*<\/div>/g, (m) => (tem.test(m) ? "" : m));
   html = html.replace(/<ul>\s*<\/ul>/g, "");
   return html;
 }
@@ -98,7 +98,9 @@ function shell(base, titulo, descricao, corpoTpl, extras, canonical) {
 
 /* ---------- capas desenhadas (SVG, uma por case) ---------- */
 
-function capa(slug) {
+function capa(slug, base = "") {
+  const img = capaImagem(slug);
+  if (img) return `<figure class="capa capa-foto"><img src="${base}${img}" alt="" loading="lazy"></figure>`;
   const t = 'stroke="currentColor" fill="none" stroke-width="1.5"';
   const arte = {
     // pontos que se agrupam em perfis
@@ -167,6 +169,9 @@ function capa(slug) {
   }[slug];
   if (!arte) return "";
   return `<figure class="capa capa-${slug}" aria-hidden="true"><svg viewBox="0 0 380 270" preserveAspectRatio="xMidYMid meet">${arte}</svg></figure>`;
+}
+function capaImagem(slug) {
+  try { return matter(ler(path.join(DIR_CONTEUDO, `case-${slug}.md`))).data.capa || ""; } catch { return ""; }
 }
 const slugDeHref = (href) => (href.match(/cases\/([\w-]+)\.html/) || [])[1] || "";
 
@@ -239,7 +244,7 @@ function gerarHome() {
     nome: esc(heroL[0].replace(/^#\s*/, "")),
     cargo: esc(heroL[1].replace(/^##\s*/, "")),
     frase: esc(heroL[2]),
-    apoio: esc(heroL[3]),
+    apoio: esc(heroL[3].replace(/\s*Curitiba, PR\.?$/, "")),
     cards_destaque: destaques.map(cardDestaque).join(""),
     cards_outros: outros.map(linhaOutro).join(""),
     cards_jogos: jogos.map(cardJogo).join("") + `
@@ -317,7 +322,7 @@ function gerarCase(slug) {
     numero_destaque: numero,
     ficha: fichaHtml(data),
     tags: tagsHtml(Array.isArray(data.tags) ? data.tags : []),
-    capa: capa(slug),
+    capa: capa(slug, "../"),
     corpo: corpoCase(content),
     proximo_case: proximo,
   }, `cases/${slug}.html`);
