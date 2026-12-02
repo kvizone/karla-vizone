@@ -24,6 +24,12 @@ Sem trilha, cada pessoa estudava o que achava, e a empresa não tinha como saber
 3. **Transformei as regras em fluxo:** aprovado ganha certificado; reprovado só pode refazer a prova depois de 6 meses.
 4. **Montei um protótipo navegável em HTML,** sem backend, pra gestão aprovar a navegação antes de qualquer desenvolvimento.
 
+## O protótipo
+
+Montei a LXP em HTML pra gestão aprovar a navegação antes de ir pro desenvolvimento. Roda local, sem servidor, já com os componentes do design system.
+
+[demo: ../assets/demos/lxp.html | 1440 | LXP e-Ship · clique e navegue]
+
 ## Decisões
 
 **Obrigatório curto, avançado opcional**

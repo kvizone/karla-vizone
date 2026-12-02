@@ -34,6 +34,11 @@ Tags: Design system · Marca · IA
 
 ## Outros cases
 
+### Uma marca que a IA consegue seguir
+Manuais de marca, slides e redes de duas empresas, com guia pra pessoas e IA.
+Tags: Marca · Conteúdo · IA
+→ cases/marca-conteudo.html
+
 ### Um quadro de tarefas pra pessoas e IA
 Ferramenta em que o briefing é a interface, com medidor de clareza e entrega comentada.
 Tags: Produto · IA · Gamificação

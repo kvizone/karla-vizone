@@ -44,3 +44,28 @@ if (!reduzir && "IntersectionObserver" in window) {
 } else {
   itens.forEach((el) => el.classList.add("is-visible"));
 }
+
+// Demos: carregam o iframe só no clique e escalam telas de desktop pro tamanho do quadro
+document.querySelectorAll(".demo").forEach((demo) => {
+  const view = demo.querySelector(".demo-view");
+  const play = demo.querySelector(".demo-play");
+  const largura = Number(demo.dataset.w) || 0;
+  const ajustar = (fr) => {
+    if (!largura) { fr.style.width = "100%"; fr.style.height = "100%"; return; }
+    const k = view.clientWidth / largura;
+    fr.style.width = largura + "px";
+    fr.style.height = view.clientHeight / k + "px";
+    fr.style.transform = `scale(${k})`;
+  };
+  play.addEventListener("click", () => {
+    const fr = document.createElement("iframe");
+    fr.src = demo.dataset.src;
+    fr.title = demo.querySelector(".demo-bar span").textContent;
+    fr.setAttribute("allow", "fullscreen; gamepad; autoplay");
+    view.appendChild(fr);
+    ajustar(fr);
+    play.remove();
+    new ResizeObserver(() => ajustar(fr)).observe(view);
+    fr.addEventListener("load", () => { try { fr.contentWindow.focus(); } catch (e) {} });
+  });
+});

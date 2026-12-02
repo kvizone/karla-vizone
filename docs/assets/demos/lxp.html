@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Treinamento e-Ship</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
+<style>
+/* Layout: plataforma escura de treinamento, faixas de largura total, conteúdo em coluna de 1120px. Cantos retos em tudo, círculo só em avatar e anel de progresso. */
+:root{
+  --amarelo:#FFBB00; --azul-logo:#294166; --navy:#252F3D; --grafite:#1C2226;
+  --azul-medio:#3C5377; --ardosia:#4F5E70; --azul-acao:#3B82F6;
+  --cinza:#808EA0; --nevoa:#CCD5E2; --gelo:#EDF3FC; --branco:#FFFFFF;
+  --sucesso:#34A853; --erro:#EA4335; --azul-profundo:#1D4ED8;
+  --linha:rgba(204,213,226,.14);
+  --dur-curto:180ms; --dur-medio:320ms; --ease:cubic-bezier(.2,0,0,1);
+  --f-ui:"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --f-texto:"Montserrat", "Segoe UI", Arial, sans-serif;
+  --gutter:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{margin:0}
+body{background:var(--grafite);color:var(--gelo);font-family:var(--f-ui);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amarelo);outline-offset:2px}
+.ico{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24;user-select:none}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding-left:var(--gutter);padding-right:var(--gutter-r)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100%;display:grid;grid-template-columns:1fr 1fr}
+.login-marca{background:var(--navy);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;padding:48px var(--gutter-r) 48px var(--gutter);position:relative;overflow:hidden}
+.login-marca svg.logo{width:min(320px,70%);height:auto;position:relative}
+.login-form{background:var(--gelo);color:var(--grafite);display:flex;align-items:center;justify-content:center;padding:48px var(--gutter-r) 48px var(--gutter)}
+.login-form form{width:min(380px,100%);display:flex;flex-direction:column;gap:20px}
+.login-form h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.login-form .sub{font-size:15px;color:var(--ardosia);margin:4px 0 8px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:13px;font-weight:600;color:var(--ardosia)}
+.campo input{border:1px solid var(--nevoa);background:var(--branco);color:var(--grafite);padding:12px 14px;font-size:15px;border-radius:0}
+.campo input:focus{outline:2px solid var(--azul-logo);outline-offset:-1px}
+.esqueci{align-self:flex-end;font-size:13px;color:var(--ardosia);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0}
+.btn-entrar{background:var(--azul-profundo);color:var(--branco);border:0;padding:14px;font-weight:700;font-size:15px;display:flex;justify-content:center;align-items:center;gap:8px;transition:background .15s}
+.btn-entrar:hover{background:var(--azul-logo)}
+.login-nota{font-size:12px;color:var(--cinza);margin:0}
+
+/* ---------- HOME ---------- */
+#home{min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--grafite)}
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--grafite);border-bottom:1px solid rgba(204,213,226,.08)}
+.topo .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.topo .logo{width:124px;height:auto;flex:none}
+.menu{display:flex;gap:28px;font-size:14px;font-weight:700;color:var(--nevoa)}
+.menu a{text-decoration:none;padding:12px 0;color:#808EA0;transition:color var(--dur-curto) var(--ease)}
+.menu a:hover{color:var(--nevoa)}
+.menu a.ativo{color:var(--branco)}
+.topo-dir{margin-left:auto;display:flex;align-items:center;gap:16px}
+.busca{display:flex;align-items:center;gap:8px;border:1px solid rgba(204,213,226,.18);padding:8px 12px;width:220px;color:var(--cinza)}
+.busca input{background:none;border:0;outline:0;width:100%;font-size:15px;color:var(--gelo)}
+.busca input::placeholder{color:var(--cinza)}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--gelo);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:13px;border:0;flex:none}
+.sair{background:none;border:0;color:var(--cinza);font-size:13px;font-weight:600;display:flex;gap:4px;align-items:center;padding:6px 0}
+.sair:hover{color:var(--gelo)}
+
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(100deg, var(--grafite) 0%, rgba(28,34,38,.92) 45%, rgba(37,47,61,.55) 100%),
+  url("./assets/hero-home.jpg") right center / cover no-repeat,
+  var(--navy);
+  padding-block:88px 72px}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:0 0 6px;color:var(--branco)}
+.hero .boas{font-size:clamp(21px,2.6vw,28px);font-weight:600;color:var(--gelo);margin:0 0 40px}
+.status{background:var(--navy);border:1px solid rgba(128,142,160,.45);padding:28px;display:grid;grid-template-columns:auto 1fr;gap:20px 24px;max-width:560px;position:relative;z-index:1}
+.anel{width:84px;height:84px;position:relative}
+.anel svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anel b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.status .quem{align-self:center;min-width:0}
+.quem .nome{font-size:21px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.quem .empresa{font-size:15px;font-weight:400;color:var(--cinza)}
+.quem .fase{font-size:12px;color:var(--cinza);margin-top:4px}
+.selo-ku{display:none;align-items:center;gap:4px;background:var(--gelo);color:var(--navy);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px}
+.ku .selo-ku{display:inline-flex}
+.status .acoes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 18px;font-weight:700;font-size:14px;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s;text-decoration:none}
+.btn-claro{background:var(--gelo);color:var(--grafite)}
+.btn-claro:hover{background:var(--branco)}
+.btn-amarelo{background:var(--amarelo);color:var(--grafite)}
+.btn-amarelo:hover{text-decoration:underline;text-underline-offset:4px}
+.btn[disabled]{background:var(--ardosia);border-color:transparent;color:var(--nevoa);cursor:not-allowed}
+.status .nota{grid-column:1/-1;margin:-6px 0 0;font-size:12px;color:var(--cinza)}
+
+section{scroll-margin-top:88px}
+.secao{padding-block:96px}
+.secao h2{font-size:clamp(28px,3.4vw,36px);letter-spacing:-.02em;line-height:1.15;margin:0;font-weight:700;color:var(--gelo);text-wrap:balance}
+.secao .lead{font-family:var(--f-texto);font-size:16px;color:var(--gelo);max-width:62ch;margin:12px 0 0;line-height:1.7}
+.secao .lead.suave{color:var(--cinza)}
+.alt{background:var(--navy)}
+
+.passos{list-style:none;padding:0;margin:44px 0 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.passos li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;min-width:0}
+.passos li .n{width:36px;height:36px;border-radius:0;background:var(--navy);display:grid;place-items:center;flex:none;font-size:14px;border:1px solid transparent}
+.passos li.feito .n{background:var(--sucesso);color:var(--branco)}
+.passos li.atual .n{border-color:var(--gelo);color:var(--gelo)}
+.passos li .t{min-width:0}
+
+.cab-form{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:40px}
+.cab-form>div:first-child{min-width:0}
+.resumo{width:min(340px,100%)}
+.resumo .rot{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px}
+.resumo .rot span:last-child{color:var(--cinza);font-variant-numeric:tabular-nums}
+.resumo p{margin:10px 0 0;font-size:13px;color:var(--nevoa)}
+.jornada{grid-column:1/-1;list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.jornada li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.j-nome{font-weight:700}
+.j-status{color:var(--cinza);font-size:13px;display:inline-flex;align-items:center;gap:6px;text-align:right}
+.j-status .ico{font-size:16px}
+.j-status.ok{color:var(--gelo)}
+.j-status.ok .ico{color:var(--sucesso)}
+.j-status.livre{color:var(--gelo);font-weight:600}
+.ku .trilho i{background:var(--sucesso)}
+.ponte{margin:28px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-texto);font-size:14px;color:var(--nevoa)}
+.ponte .ico{color:var(--cinza)}
+.ponte a{color:var(--gelo);font-family:var(--f-ui);font-weight:700;font-size:14px;text-decoration-color:rgba(237,243,252,.4);text-underline-offset:4px}
+.modulos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mod{background:var(--navy);padding:28px;display:flex;flex-direction:column;gap:14px;border:1px solid transparent;min-width:0}
+.mod.atual{border-color:rgba(237,243,252,.4)}
+.mod .estado{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.mini-anel{width:40px;height:40px;position:relative;flex:none}
+.mini-anel svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mini-anel span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--cinza)}
+.mini-anel .ico{font-size:22px;color:var(--sucesso)}
+.mod .meta{display:flex;gap:14px;font-size:13px;color:var(--cinza);align-items:center}
+.mod .meta .ico{font-size:16px;vertical-align:-3px}
+.mod h3{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.mod ul{list-style:none;margin:0;padding:0;font-family:var(--f-texto);font-size:14px;color:var(--nevoa);display:grid;gap:4px}
+.mod .btn{margin-top:auto;width:100%}
+.mod .btn-link{margin-top:auto;align-self:flex-start}
+
+.niveis{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.nivel{background:var(--grafite);border:1px solid var(--azul-medio);padding:32px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.nivel .linha{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--cinza);color:var(--nevoa)}
+.situacao{font-size:13px;font-weight:600;color:var(--cinza);display:flex;align-items:center;gap:6px}
+.situacao .ico{font-size:18px}
+.ku .n1 .situacao{color:var(--gelo)}
+.nivel h3{margin:4px 0 0;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+.nivel p{margin:0;font-family:var(--f-texto);font-size:16px;color:var(--nevoa);line-height:1.7;max-width:52ch}
+.progresso{margin-top:8px}
+.progresso .rot{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+.progresso .rot span:last-child{color:var(--cinza);font-variant-numeric:tabular-nums}
+.trilho{height:6px;background:var(--azul-medio)}
+.trilho i{display:block;height:100%;background:var(--amarelo);width:25%;transition:width .5s ease}
+.req{font-size:13px;font-weight:600;margin-top:8px}
+.nivel .btn{align-self:flex-start;margin-top:12px}
+.olho{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);margin-bottom:12px}
+.cert{margin-top:44px;display:grid;grid-template-columns:1.5fr 1fr;gap:48px}
+.cert-info{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cert .recebe{border-left:1px solid var(--azul-medio);padding-left:48px;min-width:0}
+.recebe h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);margin:0 0 20px;font-weight:600}
+.recebe ul{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.recebe li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.recebe .ico{font-size:26px;color:var(--nevoa)}
+
+.cab-at{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ver-todas{color:var(--gelo);font-weight:700;font-size:14px;text-decoration:underline;text-decoration-color:rgba(237,243,252,.4);text-underline-offset:5px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;transition:text-decoration-color var(--dur-curto) var(--ease)}
+.ver-todas:hover{text-decoration-color:var(--gelo)}
+.atual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.post{background:var(--navy);display:flex;flex-direction:column;min-width:0;text-align:left;border:0;padding:0;color:inherit}
+.post .capa{height:160px;display:grid;place-items:center;background:var(--grafite);color:var(--cinza);border-bottom:1px solid var(--linha)}
+.badge .ico{font-size:14px;vertical-align:-2px;margin-right:4px}
+.post .capa{position:relative;overflow:hidden}
+.post .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.9);transition:transform var(--dur-medio) var(--ease),filter var(--dur-medio) var(--ease)}
+.post:hover .capa img{transform:scale(1.04);filter:none}
+.post .capa .ico{font-size:56px;font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 48}
+.post .corpo{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.post .info{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{background:var(--azul-medio);color:var(--gelo);font-size:12px;font-weight:600;padding:4px 10px}
+.data{font-size:13px;color:var(--cinza)}
+.post h3{margin:0;font-size:21px;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.post p{margin:0;font-family:var(--f-texto);font-size:14px;color:var(--nevoa);line-height:1.6}
+.post .ler{margin-top:auto;color:var(--gelo);font-weight:700;font-size:14px;text-decoration:underline;text-decoration-color:rgba(237,243,252,.4);text-underline-offset:4px}
+.post:hover h3{text-decoration:underline;text-underline-offset:4px}
+
+.faq{margin-top:36px;border-top:1px solid var(--linha)}
+.faq .item{border-bottom:1px solid var(--linha)}
+.faq h3{margin:0;font-size:inherit;font-weight:inherit}
+.faq .q{width:100%;background:none;border:0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 8px 22px 28px;font-weight:600;font-size:15px;color:var(--gelo);transition:background var(--dur-curto) var(--ease)}
+.faq .q:hover{background:rgba(237,243,252,.03)}
+.faq .q .ico{transition:transform var(--dur-medio) var(--ease),color var(--dur-curto) var(--ease);color:var(--cinza)}
+.faq .aberto .q .ico{transform:rotate(180deg);color:var(--gelo)}
+.faq .r{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--dur-medio) var(--ease),visibility 0s linear var(--dur-medio)}
+.faq .aberto .r{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--dur-medio) var(--ease),visibility 0s}
+.faq .r-in{overflow:hidden;min-height:0}
+.faq .resp{padding:0 28px 24px;font-family:var(--f-texto);font-size:16px;line-height:1.7;color:var(--nevoa);max-width:72ch;margin:0;opacity:0;transform:translateY(-4px);transition:opacity var(--dur-medio) var(--ease),transform var(--dur-medio) var(--ease)}
+.faq .aberto .resp{opacity:1;transform:none}
+.view{transition:opacity var(--dur-medio) var(--ease),transform var(--dur-medio) var(--ease)}
+.view.saindo{opacity:0;transform:scale(.985)}
+.view.entrando{opacity:0;transform:translateY(14px)}
+.btn-entrar[disabled]{cursor:progress;background:var(--azul-logo)}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.faq .resp.pendente{color:var(--cinza);font-style:italic}
+
+.duvidas{text-align:center;padding-block:40px 112px}
+.duvidas h3{margin:0;font-size:28px}
+.duvidas p{margin:6px 0 20px;color:var(--cinza);font-size:15px}
+
+.rodape{background:var(--grafite);border-top:1px solid rgba(204,213,226,.1);padding-block:56px 40px}
+.rodape .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.rodape .wrap>.logo{grid-column:1/-1}
+.rodape a{color:inherit;text-decoration:none}
+.rodape a:hover{color:var(--gelo);text-decoration:underline;text-underline-offset:3px}
+.rodape p+p{margin-top:12px}
+.rodape .logo{width:132px;height:auto;margin-bottom:8px}
+.rodape h5{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--gelo)}
+.rodape p,.rodape li{font-size:15px;color:var(--cinza);margin:0;line-height:1.9;list-style:none}
+.rodape ul{padding:0;margin:0}
+.copy{grid-column:1/-1;border-top:1px solid rgba(204,213,226,.1);padding-top:20px;margin-top:12px;font-size:12px !important}
+
+/* ---------- DEMO + TOAST ---------- */
+.demo{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--gelo);color:var(--grafite);padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:12px}
+.demo b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ardosia)}
+.demo .opts{display:flex}
+.demo button{border:1px solid var(--grafite);background:transparent;padding:6px 10px;font-weight:700;font-size:12px}
+.demo button[aria-pressed="true"]{background:var(--grafite);color:var(--branco)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--gelo);color:var(--grafite);padding:12px 18px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- ACESSIBILIDADE ---------- */
+/* Texto secundário: #CCD5E2 nos fundos navy, #808EA0 nos fundos grafite. */
+.mod,.post,.status,.alt,#pg-modulo{--cinza:#CCD5E2}
+.btn{min-height:44px}
+.pular{position:fixed;left:16px;top:-80px;z-index:100;background:var(--gelo);color:var(--grafite);padding:12px 16px;font-weight:700;font-size:14px;text-decoration:none;transition:top var(--dur-curto) var(--ease)}
+.pular:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+.sr-in{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+
+/* ---------- MÓDULO / AULA ---------- */
+.pg{transition:opacity var(--dur-medio) var(--ease),transform var(--dur-medio) var(--ease)}
+.pg.entrando{opacity:0;transform:translateY(10px)}
+#pg-modulo{background:var(--navy)}
+.mod-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);min-height:calc(100vh - 72px)}
+.mod-lado{padding:36px 32px 64px 0;min-width:0}
+.voltar{background:none;border:0;padding:8px 0;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--gelo);min-height:44px}
+.voltar:hover{text-decoration:underline;text-underline-offset:4px}
+.mod-cab{display:flex;align-items:center;gap:18px;margin:28px 0 36px}
+.anel-mod{width:76px;height:76px;flex:none}
+.anel-mod b{font-size:15px}
+.anel-mod .ico{font-size:34px}
+.mod-meta{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:700;color:var(--nevoa)}
+.mod-meta .ico{font-size:16px;vertical-align:-3px;margin-right:4px}
+.mod-cab h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:700;color:var(--branco)}
+.mod-cab h1:focus{outline:none}
+.lista-aulas{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista-aulas li{border-bottom:1px solid var(--linha)}
+.it{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;padding:14px 8px 14px 0;min-height:56px;text-align:left;font-size:15px;font-weight:600;color:var(--gelo);transition:background var(--dur-curto) var(--ease)}
+.it>.ico{font-size:20px;flex:none;color:var(--cinza)}
+.it:hover{background:rgba(237,243,252,.04)}
+.it.feito{color:var(--nevoa)}
+.it.feito>.ico{color:var(--sucesso)}
+.it.atual{color:var(--amarelo)}
+.it.atual>.ico{color:var(--amarelo)}
+.it.erro>.ico{color:var(--erro)}
+.it[aria-current]{background:rgba(237,243,252,.05);padding-left:10px}
+.it[aria-disabled="true"]{color:var(--cinza);cursor:not-allowed}
+.it[aria-disabled="true"]:hover{background:none}
+.it-dica{display:block;font-size:12px;font-weight:500;color:var(--cinza);margin-top:2px}
+.it.erro .it-dica{color:var(--nevoa)}
+.mod-conteudo{border-left:1px solid rgba(128,142,160,.3);padding:64px 0 96px 56px;min-width:0}
+.conteudo{max-width:680px}
+.conteudo h2{font-size:clamp(24px,3vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid var(--linha);color:var(--branco)}
+.conteudo h2:focus{outline:none}
+.conteudo .desc{font-family:var(--f-texto);font-size:16px;line-height:1.7;color:var(--nevoa);margin:0 0 16px;max-width:64ch}
+.topicos{font-family:var(--f-texto);font-size:15px;line-height:1.8;color:var(--nevoa);margin:0 0 32px;padding-left:20px}
+.video{position:relative;aspect-ratio:16/9;background:var(--grafite);border:1px solid var(--linha);display:grid;place-items:center}
+.video .play{width:72px;height:72px;border-radius:50%;background:var(--gelo);color:var(--navy);border:0;display:grid;place-items:center;transition:transform var(--dur-curto) var(--ease)}
+.video .play:hover{transform:scale(1.05)}
+.video .play .ico{font-size:40px;font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 48}
+.video .legenda{position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--nevoa);display:flex;gap:6px;align-items:center}
+.video .legenda .ico{font-size:16px}
+.transcricao{border-bottom:1px solid var(--linha)}
+.transcricao summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px;min-height:48px}
+.transcricao summary::-webkit-details-marker{display:none}
+.transcricao summary .ico{color:var(--cinza);transition:transform var(--dur-medio) var(--ease)}
+.transcricao[open] summary .ico{transform:rotate(180deg)}
+.transcricao p{margin:0 0 20px;font-family:var(--f-texto);font-size:14px;line-height:1.6;color:var(--cinza)}
+.aula-nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px}
+.aula-nav .dir{margin-left:auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#concluir-aula{background:transparent;border-color:var(--gelo);color:var(--gelo)}
+.feito-msg{display:inline-flex;align-items:center;gap:6px;color:var(--gelo);font-weight:700;font-size:14px}
+.feito-msg .ico{color:var(--sucesso)}
+.btn-link{background:none;border:0;padding:10px 0;color:var(--gelo);font-weight:700;font-size:14px;text-decoration:underline;text-decoration-color:rgba(237,243,252,.4);text-underline-offset:4px;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.btn-link:hover{text-decoration-color:var(--gelo)}
+.q-passos{display:flex;gap:6px;margin:0 0 28px}
+.q-passos i{height:4px;flex:1;background:var(--azul-medio)}
+.q-passos i.on{background:var(--gelo)}
+.quiz fieldset{border:0;margin:0;padding:0;min-width:0}
+.quiz legend{font-size:22px;font-weight:700;line-height:1.35;margin:0 0 20px;padding:0;color:var(--branco)}
+.opcoes{display:grid;gap:10px}
+.opcao{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid rgba(204,213,226,.22);cursor:pointer;font-family:var(--f-texto);font-size:15px;line-height:1.5;color:var(--gelo);transition:border-color var(--dur-curto) var(--ease),background var(--dur-curto) var(--ease)}
+.opcao:hover{border-color:var(--nevoa)}
+.opcao input{accent-color:var(--gelo);width:18px;height:18px;margin:2px 0 0;flex:none}
+.opcao:has(input:checked){border-color:var(--gelo);background:rgba(237,243,252,.06)}
+.q-erro{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:14px;font-weight:600;color:var(--gelo)}
+.q-erro .ico{color:var(--erro)}
+.resultado{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center;padding-bottom:28px;border-bottom:1px solid var(--linha)}
+.res-ico{font-size:60px;font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 48}
+.ok .res-ico{color:var(--sucesso)}
+.erro .res-ico{color:var(--erro)}
+.res-nota{margin:0;font-size:14px;font-weight:600;color:var(--nevoa)}
+.res-nota b{display:block;font-size:44px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--branco)}
+.erro .res-nota b{color:var(--erro)}
+.conteudo .resultado h2{grid-column:2;border:0;padding:0;margin:2px 0 0;font-size:22px}
+.res-det{grid-column:2;margin:2px 0 0;font-family:var(--f-texto);font-size:14px;color:var(--nevoa)}
+.aviso{margin-top:24px;padding:18px 20px;border-left:3px solid var(--nevoa);background:rgba(237,243,252,.05);font-family:var(--f-texto);font-size:15px;line-height:1.6;color:var(--gelo)}
+.aviso p{margin:0}
+.aviso p+p{margin-top:8px}
+.res-acoes{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.estrelas{border:0;margin:28px 0 0;padding:0}
+.estrelas legend{font-size:13px;font-weight:600;color:var(--cinza);padding:0;margin-bottom:6px}
+.estrelas .linha-e{display:flex;gap:2px}
+.estrelas label{cursor:pointer;display:grid;place-items:center;width:44px;height:44px;color:var(--cinza)}
+.estrelas label .ico{font-size:28px}
+.estrelas label.on{color:var(--gelo)}
+.estrelas label.on .ico{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.estrelas label:has(input:focus-visible){outline:2px solid var(--amarelo);outline-offset:-2px}
+.demo .reset{border:0;background:none;padding:2px 0;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;color:var(--ardosia)}
+@media (max-width:860px){
+  .mod-grid{grid-template-columns:1fr}
+  .mod-lado{padding:28px 0 32px}
+  .mod-conteudo{border-left:0;border-top:1px solid rgba(128,142,160,.3);padding:40px 0 120px}
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width:1000px){
+  .menu{display:none}
+  .modulos{grid-template-columns:repeat(2,1fr)}
+  .passos{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .cert{grid-template-columns:1fr;gap:28px}
+  .cert .recebe{border-left:0;border-top:1px solid var(--azul-medio);padding:28px 0 0}
+}
+@media (max-width:760px){
+  #login{grid-template-columns:1fr}
+  .login-marca{min-height:220px}
+  .busca{display:none}
+  .niveis,.atual-grid{grid-template-columns:1fr}
+  .rodape .wrap{grid-template-columns:1fr}
+  .hero::after{display:none}
+  .secao{padding-block:64px}
+}
+@media (max-width:480px){
+  .modulos,.passos{grid-template-columns:1fr}
+  .nivel{padding:24px}
+  .status{grid-template-columns:1fr;padding:22px}
+  .status .acoes .btn{flex:1 1 100%}
+  .demo{left:calc(16px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px))}
+}
+/* ---------- VINHETA ---------- */
+.splash{position:fixed;inset:0;z-index:90;background:var(--grafite);display:grid;place-items:center;align-content:center;gap:26px;padding:24px;transition:opacity 360ms var(--ease)}
+.splash.fora{opacity:0}
+.splash-logo{width:min(260px,62vw);height:auto;overflow:visible}
+.splash .b{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.splash.toca .b{animation:barra 520ms var(--ease) forwards}
+.splash.toca .b2{animation-delay:70ms}.splash.toca .b3{animation-delay:140ms}.splash.toca .b4{animation-delay:210ms}.splash.toca .b5{animation-delay:280ms}
+.splash .e{clip-path:inset(0 100% 0 0)}
+.splash.toca .e{animation:varre 620ms var(--ease) 400ms forwards}
+.splash .ship{opacity:0;transform:translateX(-6px)}
+.splash.toca .ship{animation:surge 520ms var(--ease) 820ms forwards}
+.splash-msg{margin:0;font-size:13px;letter-spacing:.06em;color:var(--cinza);opacity:0}
+.splash.toca .splash-msg{animation:surge 420ms var(--ease) 1150ms forwards}
+.splash.sai .splash-msg{opacity:1;animation:none}
+.splash.sai .ship{animation:some 420ms var(--ease) 350ms both}
+.splash.sai .e{animation:recolhe 520ms var(--ease) 620ms both}
+.splash.sai .b{animation:desce 420ms var(--ease) both}
+.splash.sai .b5{animation-delay:950ms}.splash.sai .b4{animation-delay:1020ms}.splash.sai .b3{animation-delay:1090ms}.splash.sai .b2{animation-delay:1160ms}.splash.sai .b1{animation-delay:1230ms}
+@keyframes some{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-6px)}}
+@keyframes recolhe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 100% 0 0)}}
+@keyframes desce{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes barra{to{transform:scaleY(1)}}
+@keyframes varre{to{clip-path:inset(0 0 0 0)}}
+@keyframes surge{to{opacity:1;transform:none}}
+.som{align-self:flex-start;background:none;border:0;padding:4px 0;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ardosia)}
+.som .ico{font-size:18px}
+.som:hover{color:var(--grafite)}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+  .splash .b,.splash .e,.splash .ship,.splash-msg{transform:none !important;clip-path:none !important;opacity:1 !important}
+}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo-eship" viewBox="0 0 172 56">
+      <g fill="#fff">
+        <path d="M6.60388 12.8121H4.33203V44.1689H6.60388V12.8121Z"/>
+        <path d="M19.178 12.8121H17.6722V44.1689H19.178V12.8121Z"/>
+        <path d="M22.2161 12.8121H20.7103V44.1689H22.2161V12.8121Z"/>
+        <path d="M15.4275 12.8121H9.69507V44.1689H15.4275V12.8121Z"/>
+        <path d="M24.2501 12.6537H31.4619V44.0105H24.2501V12.6537Z"/>
+        <path d="M76.1598 21.8996C76.1598 20.1825 77.5334 18.8088 79.911 18.8088C82.2885 18.8088 84.0056 20.5259 84.3754 21.8996H91.9042C91.1381 16.4313 87.1756 12.3102 79.5939 12.3102C72.0123 12.3102 68.2875 16.7483 68.2875 21.8996C68.2875 32.7833 84.3754 30.1152 84.3754 34.5532C84.3754 38.9912 82.6583 37.9874 79.911 37.9874C77.1636 37.9874 75.4729 36.3496 75.1295 34.2362H67.6007C68.2083 40.4706 72.3822 44.5124 80.5978 44.5124C88.8134 44.5124 92.2476 40.0479 92.2476 34.9231C92.2476 23.6959 76.1598 26.2848 76.1598 21.926V21.8996ZM112.245 12.3367C109.154 12.3367 106.909 13.2348 105.456 14.0538C104.637 14.5293 103.95 15.1633 103.343 15.7709V1.03026H95.4705V44.1689H103.343V26.7074C103.343 22.5864 106.011 19.8655 109.841 19.8655C113.672 19.8655 116.34 22.6128 116.34 26.7074V44.1689H124.212V25.6772C124.212 17.4615 119.087 12.3367 112.219 12.3367H112.245ZM128.65 44.1689H136.522V12.6537H128.65V44.1425V44.1689ZM157.286 12.3367C154.539 12.3367 152.346 13.2348 150.787 14.0538C149.889 14.5293 149.07 15.1633 148.383 15.7709L147.01 12.6801H141.198V55.1319H149.07V41.448C149.678 42.0556 150.444 42.5311 151.263 43.033C152.689 43.7991 154.618 44.5388 157.286 44.5388C165.158 44.5388 172 37.7497 172 28.4509C172 19.1522 165.158 12.3631 157.286 12.3631V12.3367ZM156.256 36.9571C151.818 36.9571 148.383 33.6022 148.383 28.3981C148.383 23.194 151.818 19.839 156.256 19.839C160.694 19.839 164.128 23.194 164.128 28.3981C164.128 33.6022 160.694 36.9571 156.256 36.9571ZM132.745 0C130.341 0 128.28 2.06051 128.28 4.43803C128.28 6.81554 130.341 8.90247 132.745 8.90247C135.149 8.90247 137.183 6.84196 137.183 4.43803C137.183 2.0341 135.149 0 132.745 0Z"/>
+      </g>
+      <path fill="#FFBB00" d="M50.1127 12.3365C42.399 12.3365 35.7156 18.2803 34.5532 26.0204H0V31.4887H34.6589C36.1118 38.9118 42.6103 44.4858 50.1127 44.4858C57.6151 44.4858 62.5022 39.2816 64.1401 34.553H55.9244C55.581 35.0285 55.1055 35.4512 54.5508 35.7946C53.5205 36.4022 52.2261 36.957 50.1127 36.957C45.9917 36.957 43.667 34.553 42.9274 31.4887H64.8269L64.959 30.4584C65.0382 29.8508 65.1703 29.164 65.1703 28.3979C65.1703 18.8086 58.3284 12.3101 50.1127 12.3101V12.3365ZM52.411 26.0204H42.5839C43.35 22.5334 46.0181 19.8653 50.1127 19.8653C54.2073 19.8653 56.9019 22.5334 57.6415 26.0204H52.411Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================== LOGIN ===================== -->
+<main id="login" class="view" aria-label="Entrar">
+  <div class="login-marca">
+    <svg class="logo" viewBox="0 0 172 56" role="img" aria-label="e-Ship"><use href="#logo-eship"/></svg>
+  </div>
+  <div class="login-form">
+    <form id="form-login" novalidate>
+      <div>
+        <h1>Treinamento WMS e-Ship</h1>
+        <p class="sub">Faça o login para continuar</p>
+      </div>
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" value="ander.souza@empresaxyz.com.br" autocomplete="email">
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" value="treinamento2026" autocomplete="current-password">
+      </div>
+      <button type="button" class="esqueci" id="esqueci">Esqueceu a senha?</button>
+      <button type="submit" class="btn-entrar">Entrar <span class="ico" aria-hidden="true">arrow_forward</span></button>
+    </form>
+  </div>
+</main>
+
+<!-- ===================== HOME ===================== -->
+<div id="home" class="view" hidden>
+  <a class="pular" href="#" id="pular">Pular para o conteúdo</a>
+  <header class="topo band">
+    <div class="wrap">
+      <a href="#inicio" aria-label="Início"><svg class="logo" viewBox="0 0 172 56" aria-hidden="true"><use href="#logo-eship"/></svg></a>
+      <nav class="menu" aria-label="Principal">
+        <a href="#inicio" class="ativo">Início</a>
+        <a href="#formacao">Formação</a>
+        <a href="#certificacao">Certificação</a>
+        <a href="#suporte">Suporte</a>
+      </nav>
+      <div class="topo-dir">
+        <label class="busca"><span class="ico" aria-hidden="true">search</span><span class="sr">Pesquisar</span><input id="busca" type="search" placeholder="Pesquisar aulas"></label>
+        <span class="avatar" role="img" aria-label="Ander Souza">AS</span>
+        <button class="sair" id="sair"><span class="ico" aria-hidden="true">logout</span>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="pg-home" class="pg" tabindex="-1" aria-label="Início">
+  <section class="hero band" id="inicio">
+    <div class="wrap">
+      <h1>Olá, Ander!</h1>
+      <p class="boas">Boas vindas ao treinamento e-Ship</p>
+      <div class="status" id="status">
+        <div class="anel" aria-hidden="true">
+          <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#808EA0" stroke-opacity=".45" stroke-width="7"/><circle id="anel-arco" cx="42" cy="42" r="36" fill="none" stroke="#FFBB00" stroke-width="7" stroke-dasharray="226.2" stroke-dashoffset="131.2"/></svg>
+          <b id="anel-num">42%</b>
+        </div>
+        <div class="quem">
+          <div class="nome">Ander Souza <span class="empresa">Empresa XYZ</span><span class="selo-ku"><span class="ico" style="font-size:14px" aria-hidden="true">verified</span>Key User</span></div>
+        </div>
+        <ul class="jornada">
+          <li><span class="j-nome">Formação Key User</span><span class="j-status" id="st-ku">1 de 4 módulos</span></li>
+          <li><span class="j-nome">Certificação WMS</span><span class="j-status" id="st-cert">Libera ao concluir a Formação Key User</span></li>
+        </ul>
+        <div class="acoes">
+          <a class="btn btn-claro" href="#formacao" id="btn-principal">Continuar formação <span class="ico" aria-hidden="true">play_arrow</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao band" id="formacao">
+    <div class="wrap">
+      <div class="cab-form">
+        <div>
+          <h2>Formação Key User</h2>
+          <p class="lead">Conclua os 4 módulos e torne-se Key User da sua operação.</p>
+        </div>
+        <div class="resumo" aria-live="polite">
+          <div class="rot"><span>Seu progresso</span><span id="res-txt">1 de 4 módulos</span></div>
+          <div class="trilho"><i id="res-bar"></i></div>
+          <p id="res-prox">Próximo: Módulo 02 · Construção do ambiente</p>
+        </div>
+      </div>
+      <div class="modulos" id="modulos"></div>
+      <p class="ponte" id="ponte"><span class="ico" aria-hidden="true">workspace_premium</span><span id="ponte-txt">Concluindo os 4 módulos você vira Key User e libera a prova da Certificação WMS.</span><a href="#certificacao">Ver certificação</a></p>
+    </div>
+  </section>
+
+  <section class="secao band alt" id="certificacao">
+    <div class="wrap">
+      <h2>Certificação e-Ship</h2>
+      <p class="lead">A segunda formação valida o que você sabe do WMS com uma prova e garante um selo oficial da e-Ship. Ela libera depois da Formação Key User.</p>
+      <article class="nivel n1 cert">
+        <div class="cert-info">
+          <div class="linha"><span class="situacao" id="sit-n1">Libera após a Formação Key User</span></div>
+          <h3>Certificação WMS</h3>
+          <p>Prova online sobre o uso do WMS na operação. Quem é aprovado recebe o selo oficial de quem domina o sistema.</p>
+          <div class="progresso">
+            <div class="rot"><span>Progresso para liberar a prova</span><span id="prog-txt">1 de 4 módulos</span></div>
+            <div class="trilho"><i id="prog-bar"></i></div>
+          </div>
+          <button class="btn" id="btn-prova" disabled>Fazer a prova <span class="ico" aria-hidden="true">lock</span></button>
+        </div>
+        <div class="recebe">
+          <h4>O que você recebe</h4>
+          <ul>
+            <li><span class="ico" aria-hidden="true">workspace_premium</span>Certificado digital</li>
+            <li><span class="ico" aria-hidden="true">military_tech</span>Pin oficial e-Ship</li>
+            <li><span class="ico" aria-hidden="true">redeem</span>Kit simbólico</li>
+            <li><span class="ico" aria-hidden="true">share</span>Pronto para postar no LinkedIn</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao band" id="atualizacoes">
+    <div class="wrap">
+      <div class="cab-at">
+        <div>
+          <h2>Atualizações do sistema</h2>
+          <p class="lead suave">Novidades, melhorias e o que vem por aí no WMS.</p>
+        </div>
+        <button class="ver-todas" data-changelog>Ver todas as atualizações <span class="ico" aria-hidden="true">arrow_forward</span></button>
+      </div>
+      <div class="atual-grid" id="posts"></div>
+    </div>
+  </section>
+
+  <section class="secao band" id="suporte" style="padding-bottom:0">
+    <div class="wrap">
+      <h2>Perguntas frequentes</h2>
+      <div class="faq" id="faq"></div>
+      <div class="duvidas">
+        <h3>Ainda tem dúvidas?</h3>
+        <p>Nossa equipe de suporte está pronta para ajudar.</p>
+        <button class="btn-link" id="btn-contato">Entrar em contato <span class="ico" aria-hidden="true">arrow_forward</span></button>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <main id="pg-modulo" class="pg band" hidden aria-labelledby="mod-tit">
+    <div class="wrap mod-grid">
+      <div class="mod-lado">
+        <button class="voltar" id="voltar"><span class="ico" aria-hidden="true">arrow_back</span>Voltar para a formação</button>
+        <div class="mod-cab">
+          <div class="anel anel-mod" aria-hidden="true">
+            <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#808EA0" stroke-opacity=".45" stroke-width="7"/><circle id="mod-arco" cx="42" cy="42" r="36" fill="none" stroke="#FFBB00" stroke-width="7" stroke-dasharray="226.2" stroke-dashoffset="169.7"/></svg>
+            <b id="mod-num">25%</b>
+          </div>
+          <div>
+            <p class="mod-meta"><span>Módulo 01</span><span><span class="ico" aria-hidden="true">schedule</span>30 min.</span></p>
+            <h1 id="mod-tit" tabindex="-1">Comece por aqui</h1>
+            <p class="sr" id="mod-prog-sr">25% do módulo concluído</p>
+          </div>
+        </div>
+        <nav aria-label="Aulas do Módulo 01">
+          <ol class="lista-aulas" id="lista-aulas"></ol>
+        </nav>
+      </div>
+      <div class="mod-conteudo">
+        <div class="conteudo" id="conteudo"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape band">
+    <div class="wrap">
+      <svg class="logo" viewBox="0 0 172 56" aria-hidden="true"><use href="#logo-eship"/></svg>
+      <div>
+        <h5>Contato</h5>
+        <p>(41) 98501-3848<br>contato@eship.com.br</p>
+        <p>Rua Comendador Macedo, 318<br>Curitiba/PR · CEP 80060-030</p>
+      </div>
+      <div>
+        <h5>Treinamento</h5>
+        <ul><li>Formação Key User</li><li>Certificação WMS</li><li>Atualizações do sistema</li></ul>
+      </div>
+      <div>
+        <h5>Suporte</h5>
+        <ul><li><a href="#suporte">Perguntas frequentes</a></li><li><a href="#suporte">Entrar em contato</a></li></ul>
+      </div>
+      <p class="copy">e-Ship WMS® · Mais que um sistema, uma transformação logística.</p>
+    </div>
+  </footer>
+
+  <div class="demo" role="group" aria-label="Modo de demonstração">
+    <b>Ver como</b>
+    <div class="opts">
+      <button id="demo-formacao" aria-pressed="true">Em formação</button>
+      <button id="demo-ku" aria-pressed="false">Key User</button>
+    </div>
+    <button class="reset" id="demo-reset">Reiniciar Módulo 01</button>
+  </div>
+</div>
+
+<div class="splash" id="splash" hidden>
+  <svg class="splash-logo" viewBox="0 0 172 56" role="img" aria-label="e-Ship">
+    <g fill="#fff">
+      <path class="b b1" d="M6.60388 12.8121H4.33203V44.1689H6.60388V12.8121Z"/>
+      <path class="b b2" d="M15.4275 12.8121H9.69507V44.1689H15.4275V12.8121Z"/>
+      <path class="b b3" d="M19.178 12.8121H17.6722V44.1689H19.178V12.8121Z"/>
+      <path class="b b4" d="M22.2161 12.8121H20.7103V44.1689H22.2161V12.8121Z"/>
+      <path class="b b5" d="M24.2501 12.6537H31.4619V44.0105H24.2501V12.6537Z"/>
+    </g>
+    <g class="e"><path fill="#FFBB00" d="M50.1127 12.3365C42.399 12.3365 35.7156 18.2803 34.5532 26.0204H0V31.4887H34.6589C36.1118 38.9118 42.6103 44.4858 50.1127 44.4858C57.6151 44.4858 62.5022 39.2816 64.1401 34.553H55.9244C55.581 35.0285 55.1055 35.4512 54.5508 35.7946C53.5205 36.4022 52.2261 36.957 50.1127 36.957C45.9917 36.957 43.667 34.553 42.9274 31.4887H64.8269L64.959 30.4584C65.0382 29.8508 65.1703 29.164 65.1703 28.3979C65.1703 18.8086 58.3284 12.3101 50.1127 12.3101V12.3365ZM52.411 26.0204H42.5839C43.35 22.5334 46.0181 19.8653 50.1127 19.8653C54.2073 19.8653 56.9019 22.5334 57.6415 26.0204H52.411Z"/></g>
+    <g class="ship"><path fill="#fff" d="M76.1598 21.8996C76.1598 20.1825 77.5334 18.8088 79.911 18.8088C82.2885 18.8088 84.0056 20.5259 84.3754 21.8996H91.9042C91.1381 16.4313 87.1756 12.3102 79.5939 12.3102C72.0123 12.3102 68.2875 16.7483 68.2875 21.8996C68.2875 32.7833 84.3754 30.1152 84.3754 34.5532C84.3754 38.9912 82.6583 37.9874 79.911 37.9874C77.1636 37.9874 75.4729 36.3496 75.1295 34.2362H67.6007C68.2083 40.4706 72.3822 44.5124 80.5978 44.5124C88.8134 44.5124 92.2476 40.0479 92.2476 34.9231C92.2476 23.6959 76.1598 26.2848 76.1598 21.926V21.8996ZM112.245 12.3367C109.154 12.3367 106.909 13.2348 105.456 14.0538C104.637 14.5293 103.95 15.1633 103.343 15.7709V1.03026H95.4705V44.1689H103.343V26.7074C103.343 22.5864 106.011 19.8655 109.841 19.8655C113.672 19.8655 116.34 22.6128 116.34 26.7074V44.1689H124.212V25.6772C124.212 17.4615 119.087 12.3367 112.219 12.3367H112.245ZM128.65 44.1689H136.522V12.6537H128.65V44.1425V44.1689ZM157.286 12.3367C154.539 12.3367 152.346 13.2348 150.787 14.0538C149.889 14.5293 149.07 15.1633 148.383 15.7709L147.01 12.6801H141.198V55.1319H149.07V41.448C149.678 42.0556 150.444 42.5311 151.263 43.033C152.689 43.7991 154.618 44.5388 157.286 44.5388C165.158 44.5388 172 37.7497 172 28.4509C172 19.1522 165.158 12.3631 157.286 12.3631V12.3367ZM156.256 36.9571C151.818 36.9571 148.383 33.6022 148.383 28.3981C148.383 23.194 151.818 19.839 156.256 19.839C160.694 19.839 164.128 23.194 164.128 28.3981C164.128 33.6022 160.694 36.9571 156.256 36.9571ZM132.745 0C130.341 0 128.28 2.06051 128.28 4.43803C128.28 6.81554 130.341 8.90247 132.745 8.90247C135.149 8.90247 137.183 6.84196 137.183 4.43803C137.183 2.0341 135.149 0 132.745 0Z"/></g>
+  </svg>
+  <p class="splash-msg" id="splash-msg">Preparando sua formação</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var MODULOS=[
+    {n:'01',titulo:'Comece por aqui',dur:'30 min.',topicos:['Fundamentos','Introdução ao sistema'],prog:100},
+    {n:'02',titulo:'Construção do ambiente',dur:'45 min.',topicos:['Cadastros','Armazém','Documentos'],prog:0},
+    {n:'03',titulo:'Mãos à obra!',dur:'1h 24 min.',topicos:['Entradas','Saídas','Movimentação'],prog:0},
+    {n:'04',titulo:'De olho na performance',dur:'55 min.',topicos:['Dashboard','Relatórios','Avisos'],prog:0}
+  ];
+  var POSTS=[
+    {badge:'Novo release',data:'18 set 2026',titulo:'Regras de aprovação por etapa antes da expedição',resumo:'Configure etapas de aprovação obrigatórias antes de um pedido seguir para expedição.',cor:'c-amarelo',ico:'rule',foto:'img/lxp2.jpg',alt:'Armazém com caixas e paletes prontos para expedição'},
+    {badge:'Melhoria',data:'12 set 2026',titulo:'Filtros avançados na tela de inventário',resumo:'Combine filtros por endereço, SKU, lote e status ao mesmo tempo, com resultado em tempo real.',cor:'c-azul',ico:'filter_alt',foto:'img/lxp1.jpg',alt:'Corredor de armazém com prateleiras de estoque'},
+    {badge:'Em breve',data:'05 set 2026',titulo:'Central de notificações dentro do sistema',resumo:'Avisos de estoque baixo, pendências de conferência e prazos de expedição direto no WMS.',cor:'c-medio',ico:'notifications',foto:'img/lxp3.jpg',alt:'Operador de armazém consultando um tablet'}
+  ];
+  var FAQ=[
+    ['Erro de saldo insuficiente na emissão',null],
+    ['Posição inconsistente',null],
+    ['Recebimento sem nota fiscal',null],
+    ['As aulas têm certificado?','Sim. Ao concluir os 4 módulos da Formação Key User, você se torna Key User da sua operação e libera a prova da Certificação WMS. Quem é aprovado recebe o certificado digital, o pin oficial e o kit e-Ship.'],
+    ['O vídeo não está carregando. O que posso fazer?','Primeiro, verifique sua conexão com a internet. Se o problema persistir, tente recarregar a página (F5) ou limpar o cache do navegador. Caso continue com dificuldades, entre em contato com nosso suporte técnico.']
+  ];
+  var estado='formacao';
+  var $=function(id){return document.getElementById(id)};
+
+  // ----- Módulo 01: 3 aulas + avaliação -----
+  var AULAS=[
+    {t:'Boas-vindas ao e-Ship WMS',dur:'6 min',desc:'Nesta aula você conhece a proposta do e-Ship WMS e como a formação está organizada. A ideia é que, ao final dos 4 módulos, você consiga orientar sua equipe no dia a dia do sistema.',itens:['O que o WMS resolve na operação do armazém','Como a Formação Key User está dividida','Onde pedir ajuda quando surgir uma dúvida']},
+    {t:'Acesso e navegação no sistema',dur:'9 min',desc:'Aqui você faz o primeiro acesso e aprende a se localizar nas telas principais, sem se perder entre menus.',itens:['Login com usuário e senha','Acesso por API Key para integrações','Menu lateral, busca e atalhos da tela inicial']},
+    {t:'Usuários e permissões',dur:'12 min',desc:'Nesta aula vamos explorar a gestão de usuários: quem pode acessar o sistema, o que cada pessoa pode fazer e quais informações ela enxerga.',itens:['Estrutura de usuários: login, tipo, grupo e armazém','Como criar um usuário passo a passo','Permissões por grupo e tipo de usuário','Como gerar o QR Code de acesso']}
+  ];
+  var QUIZ=[
+    {p:'Quais são as duas formas de acessar o e-Ship WMS?',ops:['Somente com login e senha cadastrados pelo administrador.','Com login e senha ou por meio de uma API Key gerada para o usuário.','Apenas por autenticação biométrica no coletor de dados.','Por um link enviado por e-mail pelo suporte.'],c:1},
+    {p:'Onde você define o que cada usuário pode fazer no sistema?',ops:['Na tela de inventário.','No relatório de expedição.','Nas permissões por grupo e tipo de usuário.','Nas configurações do navegador.'],c:2}
+  ];
+  var DIAS_REFAZER=3, NOTA_MIN=9;
+  function m1Novo(){return {feitas:[true,false,false],quiz:null}}
+  var m1=m1Novo(), m1Salvo=null;
+  var tela={tipo:'aula',i:0}, resp=[null,null], qIdx=0, qErro=false;
+  function nFeitas(){return m1.feitas.filter(Boolean).length}
+  function m1Aprovado(){return !!(m1.quiz&&m1.quiz.aprovado)}
+  function m1Prog(){return Math.round((nFeitas()+(m1Aprovado()?1:0))/4*100)}
+  function quizLiberado(){return nFeitas()===AULAS.length}
+  function fmtData(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)}
+  function nota(n){return n.toFixed(1).replace('.',',')}
+
+  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2600)}
+
+  function anel(p,cor){var c=2*Math.PI*16;return '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#808EA0" stroke-opacity=".45" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="'+cor+'" stroke-width="3" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-p/100)).toFixed(1)+'"/></svg>'}
+
+  function renderModulos(){
+    var ku=estado==='ku';
+    $('modulos').innerHTML=MODULOS.map(function(m,i){
+      var p=ku?100:(i===0?m1Prog():m.prog), feito=p===100, atual=!ku&&p>0&&p<100;
+      var rot=feito?'Concluído':(atual?'Em andamento':'Não iniciado');
+      var mini=feito?'<div class="mini-anel">'+anel(100,'#34A853')+'<span><span class="ico">check</span></span></div>':'<div class="mini-anel">'+anel(p,'#FFBB00')+'<span>'+p+'%</span></div>';
+      var btn=feito?'<button class="btn btn-claro" data-mod="'+i+'">Revisar <span class="ico" aria-hidden="true">replay</span></button>':(atual?'<button class="btn btn-amarelo" data-mod="'+i+'">Continuar <span class="ico" aria-hidden="true">arrow_forward</span></button>':'<button class="btn btn-claro" data-mod="'+i+'">Acessar <span class="ico" aria-hidden="true">arrow_forward</span></button>');
+      return '<article class="mod'+(atual?' atual':'')+'"><div class="estado">'+mini+rot+'</div><div class="meta"><span>Módulo '+m.n+'</span><span><span class="ico" aria-hidden="true">schedule</span> '+m.dur+'</span></div><h3>'+m.titulo+'</h3><ul>'+m.topicos.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+btn+'</article>';
+    }).join('');
+  }
+
+  function renderPosts(){
+    $('posts').innerHTML=POSTS.map(function(p){
+      var bi={'Novo release':'new_releases','Melhoria':'trending_up','Em breve':'schedule'}[p.badge]||'info';
+      return '<button class="post" data-changelog><div class="capa"><img src="'+p.foto+'" alt="'+p.alt+'" loading="lazy" decoding="async"></div><div class="corpo"><div class="info"><span class="badge"><span class="ico" aria-hidden="true">'+bi+'</span>'+p.badge+'</span><span class="data">'+p.data+'</span></div><h3>'+p.titulo+'</h3><p>'+p.resumo+'</p><span class="ler">Ler mais</span></div></button>';
+    }).join('');
+  }
+
+  function renderFaq(){
+    $('faq').innerHTML=FAQ.map(function(f,i){
+      var r=f[1]?'<p class="resp">'+f[1]+'</p>':'<p class="resp pendente">Resposta a ser preenchida pelo time de suporte.</p>';
+      var ab=i===4;
+      return '<div class="item'+(ab?' aberto':'')+'"><h3><button class="q" id="q'+i+'" aria-expanded="'+ab+'" aria-controls="r'+i+'">'+f[0]+'<span class="ico" aria-hidden="true">expand_more</span></button></h3><div class="r" id="r'+i+'" role="region" aria-labelledby="q'+i+'"><div class="r-in">'+r+'</div></div></div>';
+    }).join('');
+  }
+
+  function aplicarEstado(){
+    var ku=estado==='ku';
+    document.body.classList.toggle('ku',ku);
+    var concl=ku?4:(m1Aprovado()?1:0);
+    var pct=ku?100:Math.round(m1Prog()/4), circ=226.2;
+    $('anel-arco').setAttribute('stroke-dashoffset',(circ*(1-pct/100)).toFixed(1));
+    $('anel-arco').setAttribute('stroke',ku?'#34A853':'#FFBB00');
+    $('anel-num').textContent=pct+'%';
+    // card de status: cada formação com o próprio status e um único botão principal
+    var sk=$('st-ku'), sc=$('st-cert'), bpr=$('btn-principal');
+    sk.className='j-status'+(ku?' ok':''); sk.innerHTML=ku?'<span class="ico" aria-hidden="true">check_circle</span>Concluída':concl+' de 4 módulos';
+    sc.className='j-status'+(ku?' livre':''); sc.textContent=ku?'Prova liberada':'Libera ao concluir a Formação Key User';
+    bpr.setAttribute('href',ku?'#certificacao':'#formacao');
+    if(ku)bpr.setAttribute('data-prova',''); else bpr.removeAttribute('data-prova');
+    if(!ku&&!m1Aprovado())bpr.setAttribute('data-mod','0'); else bpr.removeAttribute('data-mod');
+    bpr.innerHTML=ku?'Fazer a prova da Certificação WMS <span class="ico" aria-hidden="true">arrow_forward</span>':'Continuar formação <span class="ico" aria-hidden="true">play_arrow</span>';
+    var bp=$('btn-prova'); bp.disabled=!ku; bp.className=ku?'btn btn-claro':'btn'; bpr.className=ku?'btn btn-amarelo':'btn btn-claro'; bp.querySelector('.ico').textContent=ku?'arrow_forward':'lock';
+    $('sit-n1').textContent=ku?'Prova liberada':'Libera após a Formação Key User';
+    $('prog-txt').textContent=concl+' de 4 módulos';
+    $('prog-bar').style.width=(concl*25)+'%';
+    $('res-txt').textContent=concl+' de 4 módulos';
+    $('res-bar').style.width=(concl*25)+'%';
+    $('res-prox').textContent=ku?'Formação concluída.':(m1Aprovado()?'Próximo: Módulo 02 · Construção do ambiente':'Em andamento: Módulo 01 · Comece por aqui');
+    $('ponte').hidden=ku;
+    $('demo-formacao').setAttribute('aria-pressed',String(!ku));
+    $('demo-ku').setAttribute('aria-pressed',String(ku));
+    renderModulos();
+  }
+
+  // ----- tela do módulo -----
+  function ico(n){return '<span class="ico" aria-hidden="true">'+n+'</span>'}
+  function renderLado(){
+    var p=m1Prog(), circ=226.2, ap=m1Aprovado(), rep=m1.quiz&&!ap;
+    var cor=ap?'#34A853':(rep?'#EA4335':'#FFBB00');
+    $('mod-arco').setAttribute('stroke-dashoffset',(circ*(1-p/100)).toFixed(1));
+    $('mod-arco').setAttribute('stroke',cor);
+    $('mod-num').innerHTML=ap?'<span class="ico" style="color:#34A853">check</span>':p+'%';
+    $('mod-prog-sr').textContent=ap?'Módulo concluído':p+'% do módulo concluído';
+    var h=AULAS.map(function(a,i){
+      var feita=m1.feitas[i], atual=tela.tipo==='aula'&&tela.i===i;
+      var cls='it'+(atual?' atual':(feita?' feito':''));
+      var ic=feita&&!atual?'check':(atual?'play_arrow':'radio_button_unchecked');
+      var st=feita?', concluída':', não concluída';
+      return '<li><button class="'+cls+'" data-aula="'+i+'"'+(atual?' aria-current="step"':'')+'>'+ico(ic)+'<span>'+a.t+'<span class="sr">'+st+'</span></span></button></li>';
+    });
+    var lib=quizLiberado(), qa=tela.tipo==='quiz';
+    var qcls='it'+(ap?' feito':(rep?' erro':(qa?' atual':'')));
+    var qic=ap?'check':(rep?'error':(lib?(qa?'play_arrow':'quiz'):'lock'));
+    var dica=!lib?'<span class="it-dica">Conclua as 3 aulas para liberar</span>':(rep?'<span class="it-dica">Nota '+nota(m1.quiz.nota)+' · refaça a partir de '+m1.quiz.libera+'</span>':'');
+    var qst=ap?', aprovada':(rep?', não aprovada':(lib?', liberada':''));
+    h.push('<li><button class="'+qcls+'" data-quiz'+(lib?'':' aria-disabled="true"')+(qa?' aria-current="step"':'')+'>'+ico(qic)+'<span>Avaliação<span class="sr">'+qst+'</span>'+dica+'</span></button></li>');
+    $('lista-aulas').innerHTML=h.join('');
+  }
+  function renderAula(i){
+    var a=AULAS[i], feita=m1.feitas[i], ult=i===AULAS.length-1;
+    var prox=feita?(ult?(quizLiberado()?'<button class="btn-link" data-quiz>Ir para a avaliação '+ico('arrow_forward')+'</button>':''):'<button class="btn-link" data-aula="'+(i+1)+'">Próxima aula '+ico('arrow_forward')+'</button>'):'';
+    var acao=feita?'<span class="feito-msg">'+ico('check_circle')+'Aula concluída</span>'+prox:'<button class="btn btn-claro" id="concluir-aula" data-i="'+i+'">Concluir aula</button>';
+    return '<p class="olho">Aula '+(i+1)+' de '+AULAS.length+' · '+a.dur+'</p>'+
+      '<h2 id="conteudo-tit" tabindex="-1">'+a.t+'</h2>'+
+      '<p class="desc">'+a.desc+'</p><ul class="topicos">'+a.itens.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+
+      '<div class="video"><button class="play" data-video aria-label="Assistir vídeo da aula: '+a.t+'">'+ico('play_arrow')+'</button><span class="legenda">'+ico('closed_caption')+'Vídeo com legenda · '+a.dur+'</span></div>'+
+      '<details class="transcricao"><summary>'+ico('expand_more')+'Ver transcrição da aula</summary><p>A transcrição completa entra junto com o vídeo final desta aula.</p></details>'+
+      '<div class="aula-nav">'+(i>0?'<button class="btn-link" data-aula="'+(i-1)+'">'+ico('arrow_back')+'Aula anterior</button>':'')+'<div class="dir">'+acao+'</div></div>';
+  }
+  function renderQuiz(){
+    var q=QUIZ[qIdx], ultima=qIdx===QUIZ.length-1;
+    var passos=QUIZ.map(function(_,k){return '<i'+(k<=qIdx?' class="on"':'')+'></i>'}).join('');
+    return '<p class="olho">Avaliação · Pergunta '+(qIdx+1)+' de '+QUIZ.length+'</p>'+
+      '<h2 id="conteudo-tit" tabindex="-1">Avaliação do Módulo 01</h2>'+
+      '<div class="q-passos" aria-hidden="true">'+passos+'</div>'+
+      '<div class="quiz" id="quiz"><fieldset'+(qErro?' aria-describedby="q-erro"':'')+'><legend>'+q.p+'</legend><div class="opcoes">'+
+      q.ops.map(function(o,k){return '<label class="opcao"><input type="radio" name="q'+qIdx+'" value="'+k+'"'+(resp[qIdx]===k?' checked':'')+(qErro?' aria-invalid="true"':'')+'><span>'+o+'</span></label>'}).join('')+
+      '</div></fieldset>'+(qErro?'<p class="q-erro" id="q-erro">'+ico('error')+'Escolha uma alternativa para continuar.</p>':'')+
+      '<div class="aula-nav">'+(qIdx>0?'<button type="button" class="btn-link" id="q-voltar">'+ico('arrow_back')+'Pergunta anterior</button>':'')+'<div class="dir"><button type="button" class="btn btn-claro" id="q-avancar">'+(ultima?'Enviar respostas':'Próxima pergunta')+' '+ico('arrow_forward')+'</button></div></div></div>';
+  }
+  function renderResultado(){
+    var r=m1.quiz, ap=r.aprovado;
+    var topo='<div class="resultado '+(ap?'ok':'erro')+'"><span class="ico res-ico" aria-hidden="true">'+(ap?'check_circle':'error')+'</span><p class="res-nota">Sua nota é<b>'+nota(r.nota)+'</b></p>'+
+      '<h2 id="conteudo-tit" tabindex="-1">'+(ap?'Aprovado! Módulo 01 concluído.':'Não foi dessa vez')+'</h2>'+
+      '<p class="res-det">Você acertou '+r.acertos+' de '+QUIZ.length+' questões. A nota mínima é '+nota(NOTA_MIN)+'.</p></div>';
+    if(ap){
+      var est='<fieldset class="estrelas"><legend>Avalie este módulo</legend><div class="linha-e">'+[1,2,3,4,5].map(function(n){return '<label'+(r.estrelas>=n?' class="on"':'')+'><input class="sr-in" type="radio" name="estrelas" value="'+n+'"'+(r.estrelas===n?' checked':'')+'>'+ico('star')+'<span class="sr">'+n+' de 5</span></label>'}).join('')+'</div></fieldset>';
+      return topo+'<div class="res-acoes"><button class="btn btn-claro" id="ir-mod2">Ir para o Módulo 02 '+ico('arrow_forward')+'</button><button class="btn-link" id="pg-inicial">Página inicial</button></div>'+est;
+    }
+    return topo+'<div class="aviso" role="note"><p><b>Revise as aulas do módulo</b> antes de tentar de novo. Elas continuam liberadas pra você.</p><p>O teste pode ser refeito a partir de <b>'+r.libera+'</b>, daqui a '+DIAS_REFAZER+' dias.</p></div>'+
+      '<div class="res-acoes"><button class="btn btn-claro" data-aula="0">Revisar as aulas '+ico('replay')+'</button><button class="btn-link" id="refazer">Refazer teste '+ico('refresh')+'</button></div>';
+  }
+  function renderModulo(foco){
+    renderLado();
+    var c=$('conteudo');
+    if(tela.tipo==='aula'){c.innerHTML=renderAula(tela.i);document.title=AULAS[tela.i].t+' · Módulo 01 · Treinamento e-Ship'}
+    else{c.innerHTML=m1.quiz?renderResultado():renderQuiz();document.title='Avaliação · Módulo 01 · Treinamento e-Ship'}
+    if(foco){var h=$(foco);if(h)h.focus({preventScroll:true})}
+  }
+  function irPara(t,foco){
+    tela=t; if(t.tipo==='quiz'&&!m1.quiz){qIdx=0;qErro=false}
+    renderModulo(foco||'conteudo-tit');
+    if(window.innerWidth<=860){var c=document.querySelector('.mod-conteudo');c.scrollIntoView({block:'start'})}else window.scrollTo(0,0);
+  }
+  function trocaPg(mostra,esconde){
+    esconde.hidden=true; mostra.classList.add('entrando'); mostra.hidden=false;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){mostra.classList.remove('entrando')})});
+  }
+  function abrirModulo(){
+    var t=m1.quiz||quizLiberado()?{tipo:'quiz'}:{tipo:'aula',i:m1.feitas.indexOf(false)};
+    trocaPg($('pg-modulo'),$('pg-home'));
+    ativar('formacao'); window.scrollTo(0,0);
+    tela=t; qIdx=0; qErro=false; renderModulo('mod-tit');
+  }
+  function voltarHome(sec){
+    if($('pg-modulo').hidden)return;
+    aplicarEstado();
+    trocaPg($('pg-home'),$('pg-modulo'));
+    document.title='Treinamento e-Ship';
+    if(sec){var el=$(sec);if(el){el.scrollIntoView({block:'start'});ativar(sec)}}
+  }
+  function enviarQuiz(){
+    var acertos=QUIZ.reduce(function(s,q,k){return s+(resp[k]===q.c?1:0)},0);
+    var n=acertos/QUIZ.length*10, d=new Date(); d.setDate(d.getDate()+DIAS_REFAZER);
+    m1.quiz={acertos:acertos,nota:n,aprovado:n>=NOTA_MIN,libera:fmtData(d),estrelas:0};
+    if(m1.quiz.aprovado)tocarSucesso();
+    renderModulo('conteudo-tit');
+    toast(m1.quiz.aprovado?'Avaliação enviada: aprovado com nota '+nota(n)+'.':'Avaliação enviada: nota '+nota(n)+', abaixo da mínima.');
+  }
+
+  var reduz=false;try{reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(err){}
+  function mostrar(view){
+    var home=view==='home';
+    $('login').hidden=home; $('home').hidden=!home;
+    window.scrollTo(0,0);
+  }
+  function trocar(view){
+    var para=$(view), de=$(view==='home'?'login':'home');
+    if(de.hidden||reduz){mostrar(view);return}
+    de.classList.add('saindo');
+    setTimeout(function(){
+      de.hidden=true; de.classList.remove('saindo');
+      para.classList.add('entrando'); para.hidden=false; window.scrollTo(0,0);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){para.classList.remove('entrando')})});
+    },300);
+  }
+
+  function marcar(h){try{history.replaceState(null,'','#'+h)}catch(err){try{location.hash=h}catch(err2){}}}
+  // ----- som da abertura (Web Audio, sem arquivo) -----
+  var somLigado=true;
+  var audioCtx=null;
+  function prepararAudio(){
+    if(!somLigado)return;
+    try{var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; if(!audioCtx)audioCtx=new AC(); if(audioCtx.state==='suspended')audioCtx.resume();}catch(err){audioCtx=null}
+  }
+  function tocarVinheta(saida){
+    if(!somLigado||!audioCtx)return;
+    try{
+      var ctx=audioCtx, t0=ctx.currentTime+0.04;
+      var master=ctx.createGain(); master.gain.value=0.9;
+      var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3200;
+      var eco=ctx.createDelay(); eco.delayTime.value=0.16;
+      var fb=ctx.createGain(); fb.gain.value=0.22;
+      var wet=ctx.createGain(); wet.gain.value=0.28;
+      lp.connect(master); lp.connect(eco); eco.connect(fb); fb.connect(eco); eco.connect(wet); wet.connect(master); master.connect(ctx.destination);
+      // dó, mi, sol, dó: uma nota por etapa da animação
+      // saída: as mesmas notas em ordem inversa, no ritmo da animação de saída
+      var notas=saida?[[1046.5,0.35,0.34],[783.99,0.62,0.34],[659.25,0.95,0.4],[523.25,1.2,1.1]]:[[523.25,0,0.34],[659.25,0.2,0.34],[783.99,0.4,0.4],[1046.5,0.82,1.1]];
+      notas.forEach(function(n){
+        [['sine',0.07,0],['triangle',0.025,4]].forEach(function(v){
+          var osc=ctx.createOscillator(), g=ctx.createGain();
+          osc.type=v[0]; osc.frequency.value=n[0]; osc.detune.value=v[2];
+          var s=t0+n[1];
+          g.gain.setValueAtTime(0.0001,s);
+          g.gain.exponentialRampToValueAtTime(v[1],s+0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001,s+n[2]);
+          osc.connect(g); g.connect(lp); osc.start(s); osc.stop(s+n[2]+0.05);
+        });
+      });
+    }catch(err){}
+  }
+  // som de aprovação: arpejo curto subindo (sol, dó, mi) e um acorde de dó maior que fica soando
+  function tocarSucesso(){
+    prepararAudio();
+    if(!somLigado||!audioCtx)return;
+    try{
+      var ctx=audioCtx, t0=ctx.currentTime+0.05;
+      var master=ctx.createGain(); master.gain.value=0.85;
+      var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3600;
+      var eco=ctx.createDelay(); eco.delayTime.value=0.14;
+      var fb=ctx.createGain(); fb.gain.value=0.2;
+      var wet=ctx.createGain(); wet.gain.value=0.25;
+      lp.connect(master); lp.connect(eco); eco.connect(fb); fb.connect(eco); eco.connect(wet); wet.connect(master); master.connect(ctx.destination);
+      var notas=[[783.99,0,0.22,0.06],[1046.5,0.11,0.24,0.06],[1318.51,0.22,0.28,0.06],[1046.5,0.36,1.3,0.035],[1318.51,0.36,1.3,0.035],[1567.98,0.36,1.4,0.045]];
+      notas.forEach(function(n){
+        [['sine',n[3],0],['triangle',n[3]*0.35,5]].forEach(function(v){
+          var osc=ctx.createOscillator(), g=ctx.createGain();
+          osc.type=v[0]; osc.frequency.value=n[0]; osc.detune.value=v[2];
+          var s=t0+n[1];
+          g.gain.setValueAtTime(0.0001,s);
+          g.gain.exponentialRampToValueAtTime(v[1],s+0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001,s+n[2]);
+          osc.connect(g); g.connect(lp); osc.start(s); osc.stop(s+n[2]+0.05);
+        });
+      });
+    }catch(err){}
+  }
+  // menu: marca a seção atual ao clicar e ao rolar a página
+  var links=[].slice.call(document.querySelectorAll('.menu a'));
+  function ativar(id){links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('ativo',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  // âncoras internas: rolagem feita aqui (o ambiente bloqueia a navegação por #) e o destaque fica travado até a rolagem terminar
+  var trava=false, travaT=null;
+  function irSecao(id){
+    var el=$(id); if(!el)return;
+    voltarHome(); ativar(id);
+    trava=true; clearTimeout(travaT);
+    el.scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'});
+    travaT=setTimeout(function(){trava=false},1000);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');
+    if(!a||a.hasAttribute('data-mod')||a.hasAttribute('data-prova')||a.id==='pular')return;
+    var id=a.getAttribute('href').slice(1); if(!id||!$(id))return;
+    e.preventDefault(); irSecao(id);
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){if(trava)return;es.forEach(function(en){if(en.isIntersecting)ativar(en.target.id)})},{rootMargin:'-45% 0px -50% 0px'});
+    ['inicio','formacao','certificacao','suporte'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
+  }
+
+  // ----- entrada com vinheta -----
+  var ocupado=false;
+  // vinheta genérica: some a tela atual, toca o logo (entrada ou saída) e revela a próxima
+  function vinheta(de,para,modo,msg,duracao,fim){
+    var sp=$('splash');
+    ocupado=true; prepararAudio();
+    de.classList.add('saindo');
+    setTimeout(function(){
+      de.hidden=true; de.classList.remove('saindo');
+      $('splash-msg').textContent=msg;
+      sp.classList.remove('fora','toca','sai'); sp.hidden=false; void sp.offsetWidth; sp.classList.add(modo);
+      tocarVinheta(modo==='sai');
+      setTimeout(function(){
+        para.classList.add('entrando'); para.hidden=false; window.scrollTo(0,0);
+        sp.classList.add('fora');
+        requestAnimationFrame(function(){requestAnimationFrame(function(){para.classList.remove('entrando')})});
+        setTimeout(function(){sp.hidden=true; sp.classList.remove('toca','sai','fora'); ocupado=false; if(fim)fim();},380);
+      },reduz?900:duracao);
+    },reduz?0:260);
+  }
+  function entrar(e){
+    if(e)e.preventDefault();
+    var b=document.querySelector('.btn-entrar'); if(b.disabled||ocupado)return;
+    b.disabled=true;
+    vinheta($('login'),$('home'),'toca','Preparando sua formação',2150,function(){b.disabled=false;marcar('home')});
+  }
+  function sair(){
+    if(ocupado)return;
+    vinheta($('home'),$('login'),'sai','Até logo, Ander!',1900,function(){marcar('login')});
+  }
+  $('form-login').addEventListener('submit',entrar);
+  document.querySelector('.btn-entrar').addEventListener('click',entrar);
+  $('esqueci').addEventListener('click',function(){toast('Recuperação de senha entra numa próxima etapa.')});
+  $('sair').addEventListener('click',sair);
+  function atualizaModuloAberto(){if(!$('pg-modulo').hidden){var t=m1.quiz||quizLiberado()?{tipo:'quiz'}:{tipo:'aula',i:Math.max(0,m1.feitas.indexOf(false))};tela=t;qIdx=0;qErro=false;renderModulo()}}
+  $('demo-formacao').addEventListener('click',function(){if(estado==='ku'&&m1Salvo){m1=m1Salvo;m1Salvo=null}estado='formacao';aplicarEstado();atualizaModuloAberto();toast('Visualizando: em formação')});
+  $('demo-ku').addEventListener('click',function(){if(estado!=='ku'){m1Salvo=m1;m1={feitas:[true,true,true],quiz:{acertos:2,nota:10,aprovado:true,libera:'',estrelas:0}}}estado='ku';aplicarEstado();atualizaModuloAberto();toast('Visualizando: Key User, prova liberada')});
+  $('demo-reset').addEventListener('click',function(){m1=m1Novo();m1Salvo=null;resp=[null,null];estado='formacao';aplicarEstado();atualizaModuloAberto();toast('Módulo 01 reiniciado.')});
+  $('btn-contato').addEventListener('click',function(){toast('Suporte: contato@eship.com.br · (41) 98501-3848')});
+  document.addEventListener('click',function(e){
+    var q=e.target.closest('.faq .q');
+    if(q){var it=q.closest('.item');var ab=!it.classList.contains('aberto');it.classList.toggle('aberto',ab);q.setAttribute('aria-expanded',String(ab));return}
+    var cl=e.target.closest('[data-changelog]'); if(cl){toast('A página de atualizações (changelog) entra na próxima etapa.');return}
+    var m=e.target.closest('[data-mod]'); if(m){e.preventDefault();if(m.dataset.mod==='0')abrirModulo();else toast('Neste protótipo só o Módulo 01 está montado.');return}
+    if(e.target.closest('#btn-prova,[data-prova]')){e.preventDefault();toast('A tela da prova entra numa próxima etapa.');return}
+    // tela do módulo
+    var au=e.target.closest('[data-aula]'); if(au){irPara({tipo:'aula',i:+au.dataset.aula});return}
+    var qz=e.target.closest('[data-quiz]'); if(qz){if(qz.getAttribute('aria-disabled')==='true'){toast('Conclua as 3 aulas para liberar a avaliação.');return}irPara({tipo:'quiz'});return}
+    var ca=e.target.closest('#concluir-aula'); if(ca){var i=+ca.dataset.i;m1.feitas[i]=true;renderModulo('conteudo-tit');toast(quizLiberado()?'Aula concluída. A avaliação foi liberada.':'Aula concluída.');return}
+    if(e.target.closest('[data-video]')){toast('O vídeo entra com o conteúdo real da aula.');return}
+    // protótipo: refazer liberado para teste (no produto real, só a partir da data do aviso)
+    if(e.target.closest('#refazer')){m1.quiz=null;resp=[null,null];irPara({tipo:'quiz'});return}
+    if(e.target.closest('#q-voltar')){qIdx--;qErro=false;renderModulo('conteudo-tit');return}
+    if(e.target.closest('#voltar')){voltarHome('formacao');return}
+    if(e.target.closest('#pg-inicial')){voltarHome('inicio');return}
+    if(e.target.closest('#ir-mod2')){voltarHome('formacao');toast('O Módulo 02 entra numa próxima etapa do protótipo.');return}
+  });
+  // quiz: botão comum (o ambiente do protótipo bloqueia envio de formulário)
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('#q-avancar'))return;
+    if(resp[qIdx]===null){qErro=true;renderModulo();var r=document.querySelector('#quiz input');if(r)r.focus();return}
+    qErro=false;
+    if(qIdx<QUIZ.length-1){qIdx++;renderModulo('conteudo-tit')}else enviarQuiz();
+  });
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.name&&/^q\d$/.test(t.name)){resp[qIdx]=+t.value;if(qErro){qErro=false;var er=$('q-erro');if(er)er.remove();document.querySelectorAll('#quiz input').forEach(function(x){x.removeAttribute('aria-invalid')})}return}
+    if(t.name==='estrelas'&&m1.quiz){m1.quiz.estrelas=+t.value;document.querySelectorAll('.estrelas label').forEach(function(l,k){l.classList.toggle('on',k<+t.value)});toast('Obrigado pela avaliação!')}
+  });
+  $('pular').addEventListener('click',function(e){e.preventDefault();var mod=!$('pg-modulo').hidden;var alvo=mod?$('mod-tit'):$('pg-home');alvo.focus();if(!mod)alvo.scrollIntoView({block:'start'})});
+  function viewDoHash(){var h='';try{h=location.hash}catch(err){}return (h===''||h==='#'||h==='#login')?'login':'home'}
+  window.addEventListener('hashchange',function(){if(ocupado)return;var v=viewDoHash();if((v==='home')===$('home').hidden)mostrar(v)});
+
+  try{document.documentElement.lang='pt-BR'}catch(err){}
+  renderPosts(); renderFaq(); aplicarEstado();
+  mostrar(viewDoHash());
+})();
+</script>
+
+</body>
+</html>

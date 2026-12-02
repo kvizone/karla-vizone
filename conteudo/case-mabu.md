@@ -13,6 +13,8 @@ ferramentas: HTML, Claude, Cursor
 
 A MaBu é um pequeno negócio de impressão 3D. Os pedidos chegam por redes sociais e às vezes por marketplace, e eram organizados em post-it.
 
+[imagem: foto das peças impressas ou do post-it original]
+
 ## Problema
 
 Sem controle, pedido se perdia e o filamento de uma cor acabava no meio da produção.

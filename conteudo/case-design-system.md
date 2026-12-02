@@ -53,6 +53,12 @@ Nada conversava entre si. A mesma marca aparecia com cores, fontes e componentes
 ![Carrossel e-Ship sobre WMS](../assets/images/post-wms.jpg)
 ![Story da SHL](../assets/images/story-shl.jpg)
 
+## O changelog, navegável
+
+A página de Atualizações dos sistemas e-Ship foi o primeiro produto montado só com o design system. Tem menu por sistema (WMS, YMS e TMS), abas de novidades e eventos, busca com sugestões e artigo com curtir, salvar, compartilhar e comentários.
+
+[demo: ../assets/demos/changelog.html | 1440 | Changelog e-Ship · clique e navegue]
+
 ## Decisões
 
 **Marca antes dos componentes**

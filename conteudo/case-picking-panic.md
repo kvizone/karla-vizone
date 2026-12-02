@@ -6,6 +6,7 @@ numero_destaque: Do zero ao jogável em 1 semana
 papel: Ideia, roteiro, regras e direção de arte. Código e ilustração feitos com IA.
 empresa: Projeto pessoal (PRISMO)
 periodo: nov. 2026
+capa: assets/images/picking-panic.jpg
 ferramentas: Antigravity, Cursor, Claude, GitHub
 ---
 
@@ -19,7 +20,7 @@ Trabalhar com software de logística me fez conhecer a rotina de um galpão: rec
 - Pontuação e ranking pra competir com os colegas, com "Funcionário da semana" na tela inicial.
 - Mensagens com humor, no meu jeito de escrever.
 
-[GIF jogando]
+[demo: ../assets/demos/picking-panic/index.html | 0 | Picking Panic · clique pra jogar]
 [Jogar] → [preencher: link]
 
 ## O que esse projeto mostra

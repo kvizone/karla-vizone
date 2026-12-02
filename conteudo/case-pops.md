@@ -34,6 +34,8 @@ Sem pesquisa, as decisões de conteúdo e de interface eram tomadas no achismo. 
 5. **Transformei o projeto num motor que serve pra qualquer negócio.** Separei o que nunca muda (o motor) do que muda por cliente (a configuração). Assim, ele pode ser usado por uma loja, um restaurante ou uma clínica, não só pela e-Ship.
 6. **Criei uma segunda população com conhecimento de design e marketing,** que uso pra criticar peças e propostas antes de mostrar. Chamei de Pops.
 
+[imagem: tela de conversa com a Pops ou o fluxo do motor]
+
 ## Decisões
 
 **Anonimizar primeiro, extrair depois**

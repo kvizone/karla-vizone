@@ -22,7 +22,7 @@ const DIR_DOCS = path.join(RAIZ, "docs");
 const SITE_URL = "https://www.prismo.space/karla-vizone/";
 
 // Ordem dos cases (define o "próximo case" no fim de cada página)
-const ORDEM_CASES = ["pops", "design-system", "gerenciador-ia", "trilha-key-user", "mabu", "picking-panic"];
+const ORDEM_CASES = ["pops", "design-system", "marca-conteudo", "gerenciador-ia", "trilha-key-user", "mabu", "picking-panic"];
 
 // Páginas de texto simples
 const PAGINAS_TEXTO = ["como-eu-penso", "sobre"];
@@ -53,12 +53,18 @@ const esc = (t) =>
   String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Tem marcação de algo que ainda falta? */
-const temPendencia = (t) => /\[(preencher|imagem|exemplo|GIF)[^\]]*\]/i.test(String(t || ""));
+const temPendencia = (t) => /\[(preencher|exemplo)[^\]]*\]/i.test(String(t || ""));
 
 /** Marcações: no rascunho viram destaque; na versão pública somem */
+function caixaImagem(desc) {
+  const d = String(desc || "").replace(/^[:\s]+/, "").trim();
+  return `<span class="ph-img" role="img" aria-label="Espaço para imagem"><span class="ph-icon" aria-hidden="true"></span><small>${d || "Imagem em breve"}</small></span>`;
+}
+
 function marcacoes(html) {
+  html = html.replace(/\[(?:imagem|GIF)([^\]]*)\]/gi, (_, d) => caixaImagem(d));
   if (RASCUNHO) {
-    html = html.replace(/\[(preencher|imagem|exemplo)([^\]]*)\]/gi, (_, a, b) => `<span class="pendente">[${a}${b}]</span>`);
+    html = html.replace(/\[(preencher|exemplo)([^\]]*)\]/gi, (_, a, b) => `<span class="pendente">[${a}${b}]</span>`);
     return html.replace(/\s*\[confirmar[^\]]*\]/gi, ' <span class="pendente">confirmar</span>');
   }
   return html.replace(/\s*\[confirmar[^\]]*\]/gi, "");
@@ -67,7 +73,7 @@ function marcacoes(html) {
 /** Na versão pública, remove itens de lista, parágrafos e linhas de tabela que ainda têm pendência */
 function limparPendencias(html) {
   if (RASCUNHO) return html;
-  const tem = /\[(preencher|imagem|exemplo)/i;
+  const tem = /\[(preencher|exemplo)/i;
   html = html.replace(/<div class="decision-row">(?:(?!<\/div>)[\s\S])*<\/div>/g, (m) => (tem.test(m) ? "" : m));
   html = html.replace(/<li>(?:(?!<\/li>)[\s\S])*<\/li>/g, (m) => (tem.test(m) ? "" : m));
   html = html.replace(/<p>(?:(?!<\/p>)[\s\S])*<\/p>/g, (m) => (tem.test(m) ? "" : m));
@@ -158,6 +164,16 @@ function capa(slug, base = "") {
       for (let i = 0; i < 3; i++) s += `<rect x="262" y="${80 + i * 44}" width="78" height="32" ${t}/><line x1="272" y1="${92 + i * 44}" x2="318" y2="${92 + i * 44}" ${t}/>`;
       return s;
     })(),
+    // páginas de manual
+    "marca-conteudo": (() => {
+      let s = "";
+      for (let i = 0; i < 3; i++) {
+        const x = 60 + i * 34, y = 50 + i * 26;
+        s += `<rect x="${x}" y="${y}" width="180" height="120" ${t} fill="#fff"/>`;
+      }
+      s += `<rect x="146" y="118" width="40" height="40" fill="currentColor"/><line x1="200" y1="124" x2="250" y2="124" ${t}/><line x1="200" y1="138" x2="236" y2="138" ${t}/>`;
+      return s;
+    })(),
     // galpão em pixel
     "picking-panic": (() => {
       let s = "";
@@ -218,11 +234,13 @@ function gerarHome() {
       </a>`;
   };
   const linhaOutro = (c) => `
-      <a class="row-case reveal" href="${esc(c.href)}">
-        <span class="row-title">${esc(c.titulo)}</span>
-        <span class="row-text">${esc(c.frase)}</span>
-        <span class="row-tags">${esc(c.tags.join(" · "))}</span>
-        <span class="row-arrow" aria-hidden="true">→</span>
+      <a class="card-featured card-other reveal" href="${esc(c.href)}">
+        ${capa(c.slug)}
+        <div class="card-body">
+          <h3 class="card-title">${esc(c.titulo)}</h3>
+          <p class="card-text">${esc(c.frase)}</p>
+          ${tagsHtml(c.tags)}
+        </div>
       </a>`;
   const cardJogo = (c) => `
       <a class="card-game reveal" href="${esc(c.href)}">
@@ -292,11 +310,22 @@ function decisoesHtml(texto) {
   }).join("");
 }
 
+function demos(md) {
+  return md.replace(/^\[demo:\s*([^|\]]+)\|\s*(\d+)\s*\|\s*([^\]]+)\]\s*$/gm, (_, src, w, rotulo) => {
+    src = src.trim(); rotulo = rotulo.trim();
+    const jogo = w === "0";
+    return `<div class="demo${jogo ? " demo-game" : ""}" data-src="${esc(src)}" data-w="${w}">
+<div class="demo-bar"><i></i><i></i><i></i><span>${esc(rotulo.split("·")[0].trim())}</span><a href="${esc(src)}" target="_blank" rel="noopener">Tela cheia ↗</a></div>
+<div class="demo-view"><button class="demo-play" type="button"><span class="demo-play-icon" aria-hidden="true">▶</span>${esc(rotulo.split("·").slice(1).join("·").trim() || "Clique pra abrir")}</button></div>
+</div>\n`;
+  });
+}
+
 function corpoCase(content) {
   return content.split(/\n(?=## )/).filter((s) => s.trim()).map((secao) => {
     const L = secao.split("\n");
     const titulo = L[0].replace(/^##\s*/, "").trim();
-    const resto = L.slice(1).join("\n").trim();
+    const resto = demos(L.slice(1).join("\n").trim());
     if (/^decisões$/i.test(titulo)) return `<section class="case-block reveal"><h2>${esc(titulo)}</h2><div class="decisions">${decisoesHtml(resto)}</div></section>`;
     const extra = /onde entrou a ia/i.test(titulo) ? " ai-block" : "";
     return `<section class="case-block${extra} reveal"><h2>${marcacoes(esc(titulo))}</h2><div class="prose">${marcacoes(marked.parse(resto))}</div></section>`;

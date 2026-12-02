@@ -13,6 +13,8 @@ ferramentas: Claude, HTML, banco de dados do próprio artefato
 
 Eu passava tarefas pra IA pelo chat. Funcionava, mas cada pedido virava uma conversa longa: faltava contexto, a IA perguntava, eu explicava, ela entregava algo diferente do que eu queria.
 
+[imagem: o quadro de tarefas aberto no computador]
+
 ## Problema
 
 O pedido mal escrito gerava ida e volta. E não havia um lugar pra ver o que estava com a IA, o que precisava da minha aprovação e o que já tinha saído.

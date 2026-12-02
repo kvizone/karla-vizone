@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atualizações e-Ship</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
+<style>
+/* Layout: changelog clara. Topo grafite fixo, menu lateral de 200px, lista de posts em coluna única de até 760px. Cantos retos; círculo só em avatar. */
+:root{
+  --amarelo:#FFBB00; --azul-logo:#294166; --navy:#252F3D; --grafite:#1C2226;
+  --azul-medio:#3C5377; --ardosia:#4F5E70; --cinza:#808EA0; --nevoa:#CCD5E2; --gelo:#EDF3FC; --branco:#FFFFFF;
+  --sucesso:#1E8E3E; --erro:#C5221F; --azul-profundo:#1D4ED8;
+  /* papéis no tema claro */
+  --fundo:var(--gelo); --card:var(--branco); --texto:var(--grafite); --texto-2:var(--ardosia);
+  --borda:var(--nevoa); --borda-campo:var(--cinza); --link:var(--azul-logo);
+  --dur:180ms; --ease:cubic-bezier(.2,0,0,1);
+  --f-ui:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;
+  --f-texto:"Montserrat","Segoe UI",Arial,sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px)); --gr:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+[hidden]{display:none !important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--fundo);color:var(--texto);font-family:var(--f-ui);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--azul-logo);outline-offset:2px}
+.ico{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24;user-select:none;flex:none}
+.cheio{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:fixed;left:16px;top:-80px;z-index:100;background:var(--amarelo);color:var(--grafite);padding:12px 16px;font-weight:700;font-size:14px;text-decoration:none;transition:top var(--dur) var(--ease)}
+.pular:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+
+/* ---------- TOPO ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--grafite)}
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--grafite);color:var(--gelo);padding-left:var(--gl);padding-right:var(--gr)}
+.topo-in{max-width:1180px;margin:0 auto;height:68px;display:flex;align-items:center;gap:24px}
+.topo-esq{display:flex;align-items:center;gap:8px;flex:none}
+.btn-menu{display:none;background:none;border:0;color:var(--gelo);width:44px;height:44px;place-items:center}
+.btn-menu .ico{font-size:24px}
+.marca{background:none;border:0;padding:6px 0;display:flex;align-items:center;color:var(--branco)}
+.marca svg{width:112px;height:auto}
+.marca-tag{font-size:13px;font-weight:600;color:var(--nevoa);padding-left:14px;margin-left:6px;border-left:1px solid rgba(204,213,226,.2);white-space:nowrap}
+.busca{position:relative;flex:1;max-width:440px;margin-left:auto}
+.busca .campo{display:flex;align-items:center;background:var(--navy);border:1px solid var(--ardosia);transition:border-color var(--dur) var(--ease)}
+.busca .campo:focus-within{border-color:var(--nevoa)}
+.busca .campo .ico{color:var(--nevoa);margin-left:12px}
+.busca input{flex:1;min-width:0;background:none;border:0;outline:0;padding:11px 12px;font-size:15px;color:var(--branco)}
+.busca input::placeholder{color:var(--nevoa)}
+.busca .limpar-x{background:none;border:0;color:var(--nevoa);width:40px;height:40px;display:grid;place-items:center}
+.busca .limpar-x:hover{color:var(--nevoa)}
+.sugestoes{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--card);color:var(--texto);border:1px solid var(--borda);box-shadow:0 12px 32px rgba(28,34,38,.18);max-height:340px;overflow-y:auto;z-index:75;list-style:none;margin:0;padding:0}
+.sugestoes li{border-bottom:1px solid var(--borda)}
+.sugestoes li:last-child{border-bottom:0}
+.sugestoes button{width:100%;text-align:left;background:none;border:0;padding:12px 16px;display:block}
+.sugestoes button:hover,.sugestoes button.foco{background:var(--gelo)}
+.sugestoes b{display:block;font-size:15px;font-weight:600}
+.sugestoes span{display:block;font-size:12px;color:var(--texto-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.sugestoes .vazio-s{padding:14px 16px;font-size:12px;color:var(--texto-2)}
+.topo-dir{display:flex;align-items:center;gap:14px;flex:none}
+.btn-contato{background:none;border:0;color:var(--gelo);padding:8px 0;font-weight:700;font-size:14px;min-height:44px;text-decoration:underline;text-decoration-color:rgba(237,243,252,.4);text-underline-offset:4px;transition:text-decoration-color var(--dur) var(--ease)}
+.btn-contato:hover{text-decoration-color:var(--gelo)}
+
+/* avatar com iniciais (cores da paleta) */
+.av{border-radius:50%;display:grid;place-items:center;color:var(--branco);font-weight:700;flex:none;font-size:12px;width:36px;height:36px}
+.av.p{width:32px;height:32px;font-size:12px}
+.topo .av{background:var(--gelo) !important;color:var(--grafite)}
+
+/* ---------- ESTRUTURA ---------- */
+.layout{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:32px var(--gr) 72px var(--gl);display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px}
+.lado{position:sticky;top:calc(68px + 32px + env(safe-area-inset-top,0px));align-self:start}
+.lado nav{display:flex;flex-direction:column;gap:2px}
+.nav-it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:10px 12px;min-height:44px;font-size:15px;font-weight:600;color:var(--texto-2);transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.nav-it .ico{color:var(--texto-2)}
+.nav-it:hover{background:rgba(204,213,226,.45);color:var(--texto)}
+.nav-it[aria-current="page"]{background:var(--card);color:var(--texto);font-weight:700;box-shadow:inset 0 0 0 1px var(--borda)}
+.nav-it[aria-current="page"] .ico{color:var(--texto)}
+.nav-sep{height:1px;background:var(--borda);margin:12px 12px}
+.nav-tit{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-2);padding:0 12px 8px}
+.nav-fundo{display:none}
+
+main{min-width:0;max-width:780px}
+main:focus{outline:none}
+.vista{transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.vista.entrando{opacity:0;transform:translateY(6px)}
+
+/* cabeçalho da lista */
+.cab h1{margin:0;font-size:clamp(28px,3.2vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.cab p{margin:6px 0 0;font-size:15px;color:var(--texto-2)}
+.abas{display:flex;gap:28px;border-bottom:1px solid var(--borda);margin:28px 0 20px;overflow-x:auto}
+.aba{background:none;border:0;padding:0 0 12px;min-height:44px;font-size:15px;font-weight:600;color:var(--texto-2);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:flex;align-items:flex-end;gap:8px}
+.aba:hover{color:var(--texto)}
+.aba[aria-selected="true"]{color:var(--texto);font-weight:700;border-bottom-color:var(--grafite)}
+.aba .qtd{font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--borda);padding:1px 7px;color:var(--texto-2);font-variant-numeric:tabular-nums}
+.info-busca{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px;font-size:15px;color:var(--texto-2)}
+.btn-sec{background:none;border:0;color:var(--azul-profundo);padding:8px 0;min-height:44px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-decoration-color:rgba(29,78,216,.35);text-underline-offset:4px;transition:text-decoration-color var(--dur) var(--ease)}
+.btn-sec:hover{text-decoration-color:var(--azul-profundo)}
+.btn-sec .ico{font-size:18px}
+
+/* cards */
+#lista{display:grid;gap:16px;transition:opacity 120ms ease}
+.post{background:var(--card);border:1px solid var(--borda);padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:24px;transition:border-color var(--dur) var(--ease)}
+.post:hover{border-color:var(--ardosia)}
+.post-corpo{min-width:0;display:flex;flex-direction:column}
+.selos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.selo{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;background:var(--gelo);color:var(--texto-2)}
+.selo .ico{font-size:15px}
+.selo .ico{color:var(--texto-2)}
+.data{font-size:12px;color:var(--texto-2);margin-bottom:6px}
+.post h2{margin:0 0 8px;font-size:21px;line-height:1.3;letter-spacing:-.01em;font-weight:700;text-wrap:balance}
+.post h2 a{text-decoration:none}
+.post h2 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.post .resumo{margin:0 0 12px;font-family:var(--f-texto);font-size:14px;line-height:1.6;color:var(--texto-2)}
+.ler{align-self:flex-start;color:var(--link);font-weight:700;font-size:14px;text-decoration:underline;text-decoration-color:rgba(41,65,102,.35);text-underline-offset:4px;display:inline-flex;align-items:center;gap:4px;padding:4px 0}
+.ler:hover{text-decoration-color:var(--link)}
+.ler .ico{font-size:18px}
+.capa{display:grid;place-items:center;position:relative;overflow:hidden;text-decoration:none;align-self:start;aspect-ratio:4/3;max-width:100%;background:var(--navy)}
+.capa img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform 360ms var(--ease),filter 180ms var(--ease)}
+.post:hover .capa img{transform:scale(1.025)}
+.capa.ilustra img{object-position:center 44%}
+.capa .ico{font-size:48px;font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 48}
+.capa.release{background:var(--navy);color:var(--nevoa)}
+.capa.melhoria{background:var(--azul-medio);color:var(--gelo)}
+.capa.breve{background:var(--nevoa);color:var(--azul-logo)}
+.capa.evento{background:var(--azul-logo);color:var(--gelo)}
+
+/* ações */
+.acoes{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--borda)}
+.acao{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 10px;min-height:40px;font-size:14px;font-weight:600;color:var(--texto-2);font-variant-numeric:tabular-nums;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.acao:hover{background:var(--gelo);color:var(--texto)}
+.acao .ico{font-size:19px}
+.acao.estatica{cursor:default}
+.acao.estatica:hover{background:none;color:var(--texto-2)}
+.acao.btn-responder{color:var(--azul-profundo);font-weight:700}
+.acao[aria-pressed="true"].curtir .ico{color:var(--erro);font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.acao[aria-pressed="true"].salvar .ico{color:var(--azul-logo);font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.acao[aria-pressed="true"]{color:var(--texto)}
+.vazio{background:var(--card);border:1px dashed var(--borda);padding:48px 24px;text-align:center;color:var(--texto-2)}
+.vazio .ico{font-size:36px;color:var(--texto-2);display:block;margin:0 auto 10px}
+.vazio b{display:block;color:var(--texto);font-size:15px;margin-bottom:4px}
+
+/* ---------- ARTIGO ---------- */
+.trilha ol{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--texto-2)}
+.trilha li{display:flex;align-items:center;gap:6px}
+.trilha li+li::before{content:"chevron_right";font-family:"Material Symbols Rounded";font-size:16px;color:var(--texto-2)}
+.trilha button{background:none;border:0;padding:6px 0;font-weight:700;font-size:13px;color:var(--link);text-decoration:underline;text-decoration-color:rgba(41,65,102,.35);text-underline-offset:3px}
+.trilha button:hover{text-decoration-color:var(--link)}
+.trilha [aria-current]{max-width:42ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.artigo{background:var(--card);border:1px solid var(--borda);padding:40px}
+.artigo h1{margin:0 0 18px;font-size:clamp(28px,3.6vw,36px);line-height:1.2;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.artigo h1:focus{outline:none}
+.autor{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--texto-2)}
+.autor b{color:var(--texto);font-weight:700}
+.artigo .acoes{margin-top:20px;padding:10px 0;border-bottom:1px solid var(--borda)}
+.texto-art{font-family:var(--f-texto);font-size:16px;line-height:1.7;color:var(--texto);margin-top:28px;max-width:66ch}
+.texto-art p{margin:0 0 18px}
+.ilustra{margin:28px 0;aspect-ratio:16/7;max-width:100%}
+.ilustra .ico{font-size:72px}
+.chamada{margin:30px 0;padding:4px 0 4px 20px;border-left:3px solid var(--grafite);font-family:var(--f-ui);font-size:21px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--azul-logo)}
+.fim-art{margin-top:28px;padding-top:20px;border-top:1px solid var(--borda)}
+.fim-art .acoes{border:0;margin:12px 0 0;padding:0}
+
+/* comentários */
+.coment{margin-top:36px;padding-top:28px;border-top:1px solid var(--borda)}
+.coment h2{margin:0 0 18px;font-size:21px;font-weight:700}
+.novo{display:flex;gap:12px}
+.novo-campo{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.novo-campo textarea,.resp-box textarea{width:100%;border:1px solid var(--borda-campo);background:var(--card);padding:12px 14px;font-size:15px;min-height:76px;resize:vertical;border-radius:0}
+.novo-campo textarea:focus,.resp-box textarea:focus{outline:2px solid var(--azul-logo);outline-offset:-1px}
+.novo-rodape{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dica{font-size:12px;color:var(--texto-2)}
+.btn-pri{background:var(--azul-profundo);color:var(--branco);border:0;padding:10px 20px;min-height:44px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background var(--dur) var(--ease)}
+.btn-pri:hover{background:var(--azul-logo)}
+.erro-campo{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--texto);margin:0}
+.erro-campo .ico{color:var(--erro);font-size:18px}
+.lista-c{margin-top:24px;list-style:none;padding:0}
+.c{padding:18px 0;border-bottom:1px solid var(--borda)}
+.c:last-child{border-bottom:0}
+.c-cab{display:flex;align-items:center;gap:10px}
+.c-cab b{font-size:15px;font-weight:600;display:block}
+.c-cab time{font-size:12px;color:var(--texto-2);display:block}
+.c-txt{margin:8px 0 6px 46px;font-family:var(--f-texto);font-size:14px;line-height:1.6;white-space:pre-wrap}
+.c-acoes{display:flex;align-items:center;gap:2px;margin-left:36px}
+.c-acoes .acao{font-size:13px;min-height:36px;padding:6px 10px}
+.c-acoes .acao .ico{font-size:17px}
+.resp-box{margin:10px 0 0 46px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.resp-box .btns{display:flex;gap:12px;align-items:center}
+.btn-link{background:none;border:0;padding:8px 0;min-height:44px;font-weight:700;font-size:14px;color:var(--azul-profundo);text-decoration:underline;text-underline-offset:3px}
+.respostas{list-style:none;margin:14px 0 0 46px;padding:0 0 0 16px;border-left:2px solid var(--borda)}
+.respostas .c{padding:12px 0}
+.sem-c{font-family:var(--f-texto);font-size:14px;color:var(--texto-2);margin:20px 0 0}
+
+/* ---------- MODAL / TOAST ---------- */
+.modal-fundo{position:fixed;inset:0;background:rgba(28,34,38,.55);display:grid;place-items:center;z-index:90;padding:16px}
+.modal{background:var(--card);width:100%;max-width:440px;padding:28px;position:relative;box-shadow:0 24px 60px rgba(28,34,38,.3)}
+.modal h2{margin:0 0 6px;font-size:21px}
+.modal p{margin:0 0 18px;font-family:var(--f-texto);font-size:14px;color:var(--texto-2)}
+.modal .fechar{position:absolute;top:10px;right:10px;background:none;border:0;width:40px;height:40px;display:grid;place-items:center;color:var(--texto-2)}
+.modal .fechar:hover{background:var(--gelo);color:var(--texto)}
+.linha-link{display:flex;gap:8px}
+.linha-link input{flex:1;min-width:0;border:1px solid var(--borda-campo);padding:10px 12px;font-size:15px;color:var(--texto-2);background:var(--gelo)}
+.btn-escuro{background:var(--azul-profundo);color:var(--branco);border:0;padding:0 18px;min-height:44px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-width:112px;justify-content:center}
+.btn-escuro .ico{font-size:18px}
+.btn-escuro:hover{background:var(--azul-logo)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--grafite);color:var(--branco);padding:12px 18px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:95;max-width:calc(100% - 32px);display:flex;gap:14px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:none;border:0;color:var(--gelo);font-weight:700;font-size:14px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- RODAPÉ ---------- */
+.rodape{background:var(--card);border-top:1px solid var(--borda);padding-left:var(--gl);padding-right:var(--gr)}
+.rodape-in{max-width:1180px;margin:0 auto;padding-block:44px 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;font-size:15px;color:var(--texto-2);line-height:1.8}
+.rodape svg{width:120px;height:auto;color:var(--grafite);margin-bottom:12px;display:block}
+.rodape h3{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--texto)}
+.rodape p{margin:0}
+.redes{display:flex;gap:8px}
+.redes a{display:inline-flex;align-items:center;gap:6px;color:var(--texto-2);font-weight:600;text-decoration:none;padding:4px 0}
+.redes a:hover{color:var(--texto);text-decoration:underline;text-underline-offset:3px}
+.copy{grid-column:1/-1;border-top:1px solid var(--borda);padding-top:18px;font-size:12px}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width:900px){
+  .marca-tag{display:none}
+}
+@media (max-width:820px){
+  .btn-menu{display:grid}
+  .topo-in{flex-wrap:wrap;height:auto;padding-block:10px;row-gap:10px}
+  .busca{order:3;flex-basis:100%;max-width:none;margin-left:0}
+  .topo-dir{margin-left:auto}
+  .layout{grid-template-columns:1fr;gap:0;padding-top:24px}
+  .lado{position:fixed;top:0;left:0;bottom:0;height:100%;height:100dvh;width:min(290px,82vw);background:var(--card);z-index:80;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px calc(16px + env(safe-area-inset-left,0px));box-shadow:8px 0 32px rgba(28,34,38,.2);overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform 240ms var(--ease),visibility 0s linear 240ms}
+  .lado.aberto{transform:none;visibility:visible;transition:transform 240ms var(--ease),visibility 0s}
+  .nav-fundo{display:block;position:fixed;inset:0;background:rgba(28,34,38,.45);z-index:79}
+  .nav-fundo[hidden]{display:none}
+  .lado-cab{display:flex !important}
+  .post{grid-template-columns:minmax(0,1fr) 112px;padding:18px;gap:16px}
+  .capa .ico{font-size:36px}
+  .artigo{padding:22px}
+  .rodape-in{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .post{grid-template-columns:1fr}
+  .post .capa{order:-1;aspect-ratio:16/7}
+  .btn-contato{display:none}
+  .c-txt,.resp-box,.respostas{margin-left:0}
+  .c-acoes{margin-left:-10px}
+  .chamada{font-size:18px}
+}
+.lado-cab{display:none;justify-content:space-between;align-items:center;margin-bottom:12px}
+.lado-cab svg{width:100px;color:var(--grafite)}
+.lado-cab button{background:none;border:0;width:44px;height:44px;display:grid;place-items:center;color:var(--texto-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo-eship" viewBox="0 0 172 56">
+      <g fill="currentColor">
+        <path d="M6.60388 12.8121H4.33203V44.1689H6.60388V12.8121Z"/>
+        <path d="M19.178 12.8121H17.6722V44.1689H19.178V12.8121Z"/>
+        <path d="M22.2161 12.8121H20.7103V44.1689H22.2161V12.8121Z"/>
+        <path d="M15.4275 12.8121H9.69507V44.1689H15.4275V12.8121Z"/>
+        <path d="M24.2501 12.6537H31.4619V44.0105H24.2501V12.6537Z"/>
+        <path d="M76.1598 21.8996C76.1598 20.1825 77.5334 18.8088 79.911 18.8088C82.2885 18.8088 84.0056 20.5259 84.3754 21.8996H91.9042C91.1381 16.4313 87.1756 12.3102 79.5939 12.3102C72.0123 12.3102 68.2875 16.7483 68.2875 21.8996C68.2875 32.7833 84.3754 30.1152 84.3754 34.5532C84.3754 38.9912 82.6583 37.9874 79.911 37.9874C77.1636 37.9874 75.4729 36.3496 75.1295 34.2362H67.6007C68.2083 40.4706 72.3822 44.5124 80.5978 44.5124C88.8134 44.5124 92.2476 40.0479 92.2476 34.9231C92.2476 23.6959 76.1598 26.2848 76.1598 21.926V21.8996ZM112.245 12.3367C109.154 12.3367 106.909 13.2348 105.456 14.0538C104.637 14.5293 103.95 15.1633 103.343 15.7709V1.03026H95.4705V44.1689H103.343V26.7074C103.343 22.5864 106.011 19.8655 109.841 19.8655C113.672 19.8655 116.34 22.6128 116.34 26.7074V44.1689H124.212V25.6772C124.212 17.4615 119.087 12.3367 112.219 12.3367H112.245ZM128.65 44.1689H136.522V12.6537H128.65V44.1425V44.1689ZM157.286 12.3367C154.539 12.3367 152.346 13.2348 150.787 14.0538C149.889 14.5293 149.07 15.1633 148.383 15.7709L147.01 12.6801H141.198V55.1319H149.07V41.448C149.678 42.0556 150.444 42.5311 151.263 43.033C152.689 43.7991 154.618 44.5388 157.286 44.5388C165.158 44.5388 172 37.7497 172 28.4509C172 19.1522 165.158 12.3631 157.286 12.3631V12.3367ZM156.256 36.9571C151.818 36.9571 148.383 33.6022 148.383 28.3981C148.383 23.194 151.818 19.839 156.256 19.839C160.694 19.839 164.128 23.194 164.128 28.3981C164.128 33.6022 160.694 36.9571 156.256 36.9571ZM132.745 0C130.341 0 128.28 2.06051 128.28 4.43803C128.28 6.81554 130.341 8.90247 132.745 8.90247C135.149 8.90247 137.183 6.84196 137.183 4.43803C137.183 2.0341 135.149 0 132.745 0Z"/>
+      </g>
+      <path fill="#FFBB00" d="M50.1127 12.3365C42.399 12.3365 35.7156 18.2803 34.5532 26.0204H0V31.4887H34.6589C36.1118 38.9118 42.6103 44.4858 50.1127 44.4858C57.6151 44.4858 62.5022 39.2816 64.1401 34.553H55.9244C55.581 35.0285 55.1055 35.4512 54.5508 35.7946C53.5205 36.4022 52.2261 36.957 50.1127 36.957C45.9917 36.957 43.667 34.553 42.9274 31.4887H64.8269L64.959 30.4584C65.0382 29.8508 65.1703 29.164 65.1703 28.3979C65.1703 18.8086 58.3284 12.3101 50.1127 12.3101V12.3365ZM52.411 26.0204H42.5839C43.35 22.5334 46.0181 19.8653 50.1127 19.8653C54.2073 19.8653 56.9019 22.5334 57.6415 26.0204H52.411Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="pular" href="#" id="pular">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-in">
+    <div class="topo-esq">
+      <button class="btn-menu" id="btn-menu" aria-label="Abrir menu" aria-controls="lado" aria-expanded="false"><span class="ico" aria-hidden="true">menu</span></button>
+      <button class="marca" id="marca" aria-label="e-Ship, voltar ao início das atualizações"><svg viewBox="0 0 172 56" aria-hidden="true"><use href="#logo-eship"/></svg></button>
+      <span class="marca-tag">Atualizações</span>
+    </div>
+    <div class="busca" id="busca">
+      <label class="sr" for="campo-busca">Pesquisar atualizações</label>
+      <div class="campo">
+        <span class="ico" aria-hidden="true">search</span>
+        <input id="campo-busca" type="text" placeholder="Pesquisar atualizações" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list">
+        <button class="limpar-x" id="limpar-x" aria-label="Limpar pesquisa" hidden><span class="ico" aria-hidden="true">close</span></button>
+      </div>
+      <ul class="sugestoes" id="sugestoes" role="listbox" aria-label="Sugestões" hidden></ul>
+    </div>
+    <div class="topo-dir">
+      <span class="av" id="av-topo" role="img"></span>
+      <button class="btn-contato" id="btn-contato">Contato</button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-fundo" id="nav-fundo" hidden></div>
+
+<div class="layout">
+  <aside class="lado" id="lado" aria-label="Navegação">
+    <div class="lado-cab"><svg viewBox="0 0 172 56" aria-hidden="true"><use href="#logo-eship"/></svg><button id="fechar-menu" aria-label="Fechar menu"><span class="ico" aria-hidden="true">close</span></button></div>
+    <nav aria-label="Sistemas">
+      <p class="nav-tit">Sistemas</p>
+      <button class="nav-it" data-sistema="todos" aria-current="page"><span class="ico" aria-hidden="true">home</span>Todas</button>
+      <button class="nav-it" data-sistema="WMS"><span class="ico" aria-hidden="true">warehouse</span>WMS</button>
+      <button class="nav-it" data-sistema="YMS"><span class="ico" aria-hidden="true">garage</span>YMS</button>
+      <button class="nav-it" data-sistema="TMS"><span class="ico" aria-hidden="true">local_shipping</span>TMS</button>
+      <div class="nav-sep" role="presentation"></div>
+      <p class="nav-tit">Você</p>
+      <button class="nav-it" id="nav-perfil"><span class="ico" aria-hidden="true">person</span>Perfil</button>
+      <button class="nav-it" id="nav-salvos"><span class="ico" aria-hidden="true">bookmark</span>Salvos</button>
+    </nav>
+  </aside>
+
+  <main id="principal" tabindex="-1">
+    <div class="vista" id="vista-lista">
+      <div class="cab">
+        <h1 id="tit-lista">Atualizações do sistema</h1>
+        <p id="sub-lista">Novidades, melhorias e o que vem por aí nos sistemas e-Ship.</p>
+      </div>
+      <div class="abas" role="tablist" aria-label="Tipo de conteúdo" id="abas">
+        <button class="aba" role="tab" id="aba-novidades" data-aba="novidades" aria-selected="true" aria-controls="lista">Últimas novidades <span class="qtd" id="qtd-novidades"></span></button>
+        <button class="aba" role="tab" id="aba-eventos" data-aba="eventos" aria-selected="false" aria-controls="lista" tabindex="-1">Eventos <span class="qtd" id="qtd-eventos"></span></button>
+      </div>
+      <div class="info-busca" id="info-busca" aria-live="polite"></div>
+      <div id="lista" role="tabpanel" aria-labelledby="aba-novidades"></div>
+    </div>
+
+    <div class="vista" id="vista-artigo" hidden>
+      <div id="artigo"></div>
+    </div>
+  </main>
+</div>
+
+<footer class="rodape">
+  <div class="rodape-in">
+    <div>
+      <svg viewBox="0 0 172 56" aria-hidden="true"><use href="#logo-eship"/></svg>
+      <p>Rua Comendador Macedo, 318<br>Curitiba/PR · CEP 80060-030</p>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <p>(41) 98501-3848<br>contato@eship.com.br</p>
+    </div>
+    <div>
+      <h3>Redes</h3>
+      <div class="redes">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <p class="copy">e-Ship WMS® · Mais que um sistema, uma transformação logística.</p>
+  </div>
+</footer>
+
+<div class="modal-fundo" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-tit" aria-describedby="modal-txt">
+    <button class="fechar" id="fechar-modal" aria-label="Fechar"><span class="ico" aria-hidden="true">close</span></button>
+    <h2 id="modal-tit">Compartilhar atualização</h2>
+    <p id="modal-txt">Quem tiver acesso às atualizações consegue abrir este artigo pelo link.</p>
+    <div class="linha-link">
+      <label class="sr" for="campo-link">Link do artigo</label>
+      <input id="campo-link" type="text" readonly>
+      <button class="btn-escuro" id="btn-copiar"><span class="ico" aria-hidden="true">content_copy</span><span>Copiar</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-txt"></span><button id="toast-acao" hidden>Desfazer</button></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  try{document.documentElement.lang='pt-BR'}catch(e){}
+  var MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  function hoje(){var d=new Date();return ('0'+d.getDate()).slice(-2)+' '+MESES[d.getMonth()]+' '+d.getFullYear()}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function ico(n,cls){return '<span class="ico'+(cls?' '+cls:'')+'" aria-hidden="true">'+n+'</span>'}
+
+  // avatar: iniciais em cores da paleta
+  var CORES=['#294166','#3C5377','#4F5E70','#252F3D','#1C2226'];
+  function cor(n){var h=0;for(var i=0;i<n.length;i++)h=n.charCodeAt(i)+((h<<5)-h);return CORES[Math.abs(h)%CORES.length]}
+  function ini(n){return n.split(' ').filter(Boolean).slice(0,2).map(function(p){return p[0].toUpperCase()}).join('')}
+  function av(n,p){return '<span class="av'+(p?' p':'')+'" style="background:'+cor(n)+'" aria-hidden="true">'+ini(n)+'</span>'}
+
+  var eu={nome:'Marina Costa'};
+  $('av-topo').style.background=cor(eu.nome); $('av-topo').textContent=ini(eu.nome); $('av-topo').setAttribute('aria-label',eu.nome);
+
+  var TIPO={'Novo release':{ico:'new_releases',capa:'release',ci:'rocket_launch'},'Melhoria':{ico:'trending_up',capa:'melhoria',ci:'filter_alt'},'Em breve':{ico:'schedule',capa:'breve',ci:'notifications'},'Evento':{ico:'event',capa:'evento',ci:'groups'}};
+
+  var posts=[
+    {id:1,sistema:'WMS',evento:false,autor:'Diego Martins',tipo:'Novo release',data:'18 set 2026',
+     foto:'img/lxp1.jpg',fotoAlt:'Profissionais conferindo uma operação nos corredores de um armazém',
+     titulo:'Regras de aprovação por etapa antes da expedição',
+     resumo:'Agora é possível configurar etapas de aprovação obrigatórias antes de um pedido seguir para expedição, com responsáveis definidos por perfil.',
+     corpo:['Adicionamos um fluxo de aprovação configurável dentro do e-Ship WMS. Cada operação pode definir quantas etapas de conferência um pedido precisa passar antes de seguir para expedição, e quem tem permissão para aprovar cada etapa.','Isso resolve um pedido recorrente de operações que trabalham com produtos de maior valor ou pedidos que exigem dupla checagem antes de saírem do armazém.','A configuração fica disponível em Configurações > Fluxos de Aprovação, e pode ser aplicada por tipo de pedido ou por cliente.'],
+     chamada:'Menos retrabalho, mais confiança em cada expedição.',curtidas:12,curtido:false,salvo:false,salvos:6,compart:9,
+     coments:[{id:1,nome:'Fernanda Lopes',data:'18 set 2026',texto:'Isso vai resolver um problema que a gente tinha com pedidos de alto valor. Muito bom!',curtidas:4,curtido:false,resp:[{id:2,nome:'Diego Martins',data:'18 set 2026',texto:'Boa, Fernanda! Fica de olho que semana que vem sai um guia rápido de configuração.'}]}]},
+    {id:2,sistema:'WMS',evento:false,autor:'Juliana Prado',tipo:'Melhoria',data:'12 set 2026',
+     foto:'img/lxp2.jpg',fotoAlt:'Equipe caminhando entre prateleiras de um centro de distribuição',
+     titulo:'Filtros avançados na tela de inventário',
+     resumo:'A busca de inventário agora permite combinar filtros por endereço, SKU, lote e status ao mesmo tempo, com resultado em tempo real.',
+     corpo:['A tela de inventário ganhou um novo painel de filtros que permite combinar múltiplos critérios de uma vez, sem precisar fazer buscas separadas.','Também é possível salvar uma combinação de filtros como visualização padrão, o que ajuda times que revisam sempre os mesmos recortes de estoque.','Essa melhoria já está disponível para todos os clientes, sem necessidade de configuração adicional.'],
+     chamada:'Encontrar o que precisa não deveria tomar o dia inteiro.',curtidas:8,curtido:false,salvo:false,salvos:3,compart:4,coments:[]},
+    {id:3,sistema:'WMS',evento:false,autor:'Equipe de Produto',tipo:'Em breve',data:'05 set 2026',
+     foto:'img/lxp3.jpg',fotoAlt:'Profissional de logística acompanhando informações em um notebook',
+     titulo:'Central de notificações dentro do sistema',
+     resumo:'Prévia de uma central de notificações nativa, com avisos de estoque baixo, pendências de conferência e prazos de expedição direto no WMS.',
+     corpo:['Estamos desenvolvendo uma central de notificações que vai viver dentro do próprio e-Ship WMS, sem depender de e-mail para os alertas do dia a dia.','A ideia é que o operador veja, direto na tela inicial, avisos de estoque baixo, pedidos parados aguardando conferência e prazos de expedição se aproximando.','Ainda estamos testando internamente. Assim que tivermos uma data de lançamento, atualizamos este artigo.'],
+     chamada:'A ideia é avisar antes do problema virar urgência.',curtidas:21,curtido:false,salvo:false,salvos:10,compart:5,coments:[]},
+    {id:4,sistema:null,evento:true,autor:'Marketing e-Ship',tipo:'Evento',data:'20 ago 2026',
+     foto:'img/lxp1.jpg',fotoAlt:'Público acompanhando uma apresentação em um evento de negócios',
+     titulo:'e-Ship na Intermodal South America 2026',
+     resumo:'Recebemos visitantes no nosso estande durante a maior feira de logística da América Latina, com demonstrações ao vivo do e-Ship WMS.',
+     corpo:['Participamos da Intermodal South America 2026, em São Paulo, um dos maiores eventos de logística e transporte da América Latina.','Durante os três dias de feira, o time do e-Ship apresentou demonstrações ao vivo do e-Ship WMS pra visitantes de diferentes segmentos, além de bater um papo sobre os desafios reais de quem opera armazém no dia a dia.','Valeu a todos que passaram no nosso estande. Se você não conseguiu ir esse ano, fica de olho aqui no changelog pra próxima edição.'],
+     chamada:'Logística de verdade se discute olho no olho.',curtidas:34,curtido:false,salvo:false,salvos:15,compart:22,coments:[]}
+  ];
+
+  var st={sistema:'todos',aba:'novidades',termo:'',salvos:false,aberto:null,respAberta:null,erroC:false};
+  var seq=1000, ultimoGatilho=null;
+  var reduz=false;try{reduz=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+  // ---------- toast ----------
+  var tt=null, desfazer=null;
+  function toast(msg,acao){
+    $('toast-txt').textContent=msg; desfazer=acao||null; $('toast-acao').hidden=!acao;
+    $('toast').classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){$('toast').classList.remove('on');desfazer=null},acao?5000:2600);
+  }
+  $('toast-acao').addEventListener('click',function(){if(desfazer){desfazer();desfazer=null}$('toast').classList.remove('on')});
+
+  // ---------- filtros ----------
+  function bate(p,t){return !t||(p.titulo+' '+p.resumo).toLowerCase().indexOf(t)>-1}
+  function filtrar(t,aba){
+    return posts.filter(function(p){
+      if(!bate(p,t))return false;
+      if(st.salvos)return p.salvo;
+      var sis=st.sistema==='todos'||p.sistema===st.sistema||p.sistema===null;
+      var a=(aba||st.aba)==='novidades'?!p.evento:p.evento;
+      return sis&&a;
+    });
+  }
+  function totalC(p){return p.coments.reduce(function(s,c){return s+1+(c.resp?c.resp.length:0)},0)}
+
+  // ---------- peças ----------
+  function selos(p){
+    var t=TIPO[p.tipo];
+    return '<div class="selos"><span class="selo tipo">'+ico(t.ico)+p.tipo+'</span>'+(p.sistema?'<span class="selo">'+p.sistema+'</span>':'')+'</div>';
+  }
+  function acoes(p){
+    var c=totalC(p);
+    return '<div class="acoes">'+
+      '<button class="acao curtir" data-curtir="'+p.id+'" aria-pressed="'+p.curtido+'" aria-label="Curtir, '+p.curtidas+' curtidas">'+ico('favorite')+'<span aria-hidden="true">'+p.curtidas+'</span></button>'+
+      '<span class="acao estatica" role="img" aria-label="'+c+' comentários">'+ico('chat_bubble')+'<span aria-hidden="true">'+c+'</span></span>'+
+      '<button class="acao salvar" data-salvar="'+p.id+'" aria-pressed="'+p.salvo+'" aria-label="'+(p.salvo?'Salvo':'Salvar')+', '+p.salvos+' salvamentos">'+ico('bookmark')+'<span aria-hidden="true">'+p.salvos+'</span></button>'+
+      '<button class="acao" data-compart="'+p.id+'" aria-label="Compartilhar, '+p.compart+' compartilhamentos">'+ico('share')+'<span aria-hidden="true">'+p.compart+'</span></button>'+
+    '</div>';
+  }
+  function capa(p,cls){var t=TIPO[p.tipo];return '<span class="capa '+t.capa+(cls?' '+cls:'')+'"><img src="'+p.foto+'" alt="'+esc(p.fotoAlt)+'" loading="lazy" decoding="async"></span>'}
+
+  function renderLista(){
+    var l=filtrar(st.termo);
+    $('qtd-novidades').textContent=filtrar(st.termo,'novidades').length;
+    $('qtd-eventos').textContent=filtrar(st.termo,'eventos').length;
+    $('abas').hidden=st.salvos;
+    $('tit-lista').textContent=st.salvos?'Salvos':(st.sistema==='todos'?'Atualizações do sistema':'Atualizações do '+st.sistema);
+    $('sub-lista').textContent=st.salvos?'As atualizações que você guardou para ler depois.':'Novidades, melhorias e o que vem por aí nos sistemas e-Ship.';
+    $('lista').setAttribute('aria-labelledby',st.salvos?'tit-lista':'aba-'+st.aba);
+    $('info-busca').innerHTML=st.termo?'<button class="btn-sec" id="limpar-busca">'+ico('close')+'Limpar pesquisa</button><span>'+l.length+(l.length===1?' resultado':' resultados')+' para “'+esc(st.termo)+'”</span>':'';
+    if(!l.length){
+      var msg=st.salvos?['bookmark','Nada salvo ainda','Use o ícone de salvar em qualquer atualização para guardar aqui.']:(st.termo?['search_off','Nenhuma atualização encontrada','Tente outra palavra ou limpe a pesquisa.']:['inbox','Nada por aqui ainda','Quando sair uma atualização para este sistema, ela aparece aqui.']);
+      $('lista').innerHTML='<div class="vazio">'+ico(msg[0])+'<b>'+msg[1]+'</b>'+msg[2]+'</div>';return;
+    }
+    $('lista').innerHTML=l.map(function(p){
+      return '<article class="post" aria-labelledby="pt-'+p.id+'"><div class="post-corpo">'+selos(p)+
+        '<div class="data">'+p.data+'</div>'+
+        '<h2 id="pt-'+p.id+'"><a href="#post-'+p.id+'" data-abrir="'+p.id+'">'+p.titulo+'</a></h2>'+
+        '<p class="resumo">'+p.resumo+'</p>'+
+        '<a class="ler" href="#post-'+p.id+'" data-abrir="'+p.id+'" aria-label="Ler mais: '+esc(p.titulo)+'">Ler mais'+ico('arrow_forward')+'</a>'+
+        acoes(p)+'</div>'+capa(p)+'</article>';
+    }).join('');
+  }
+  function fadeLista(){var l=$('lista');if(reduz){renderLista();return}l.style.opacity='0';setTimeout(function(){renderLista();l.style.opacity='1'},110)}
+
+  // ---------- artigo ----------
+  function coment(p,c,filho,pai){
+    var meu=c.nome===eu.nome;
+    var h='<li class="c"><div class="c-cab">'+av(c.nome)+'<div><b>'+esc(c.nome)+'</b><time>'+c.data+'</time></div></div><p class="c-txt">'+esc(c.texto)+'</p><div class="c-acoes">';
+    if(!filho){
+      h+='<button class="acao curtir" data-curtir-c="'+c.id+'" aria-pressed="'+c.curtido+'" aria-label="Curtir comentário de '+esc(c.nome)+', '+c.curtidas+' curtidas">'+ico('favorite')+'<span aria-hidden="true">'+c.curtidas+'</span></button>';
+      h+='<button class="acao btn-responder" data-responder="'+c.id+'" aria-expanded="'+(st.respAberta===c.id)+'">'+ico('reply')+'Responder</button>';
+    }
+    if(meu)h+='<button class="acao" data-excluir="'+c.id+'"'+(filho?' data-pai="'+pai+'"':'')+' aria-label="Excluir '+(filho?'resposta':'comentário')+'">'+ico('delete')+'Excluir</button>';
+    h+='</div>';
+    if(!filho&&st.respAberta===c.id){
+      h+='<div class="resp-box"><label class="sr" for="resp-'+c.id+'">Resposta para '+esc(c.nome)+'</label><textarea id="resp-'+c.id+'" placeholder="Escreva uma resposta"></textarea><div class="btns"><button class="btn-pri" data-enviar-resp="'+c.id+'">Responder</button><button class="btn-link" data-responder="'+c.id+'">Cancelar</button></div></div>';
+    }
+    if(!filho&&c.resp&&c.resp.length)h+='<ul class="respostas">'+c.resp.map(function(r){return coment(p,r,true,c.id)}).join('')+'</ul>';
+    return h+'</li>';
+  }
+  function cat(p){return p.sistema||'Eventos'}
+  function renderArtigo(foco){
+    var p=posts.filter(function(x){return x.id===st.aberto})[0]; if(!p)return;
+    var rascunho=$('novo-c')?$('novo-c').value:'';
+    $('artigo').innerHTML=
+      '<nav class="trilha" aria-label="Você está em"><ol><li><button data-ir="todos">Atualizações</button></li><li><button data-ir="'+cat(p)+'">'+cat(p)+'</button></li><li><span aria-current="page">'+p.titulo+'</span></li></ol></nav>'+
+      '<article class="artigo" aria-labelledby="art-tit">'+selos(p)+
+      '<h1 id="art-tit" tabindex="-1">'+p.titulo+'</h1>'+
+      '<div class="autor">'+av(p.autor)+'<b>'+p.autor+'</b><span aria-hidden="true">·</span><time>'+p.data+'</time></div>'+
+      acoes(p)+
+      '<div class="texto-art"><p>'+p.corpo[0]+'</p>'+capa(p,'ilustra')+'<p class="chamada">'+p.chamada+'</p>'+p.corpo.slice(1).map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'+
+      '<div class="fim-art">'+selos(p)+acoes(p)+'</div>'+
+      '<section class="coment" aria-labelledby="c-tit"><h2 id="c-tit">Comentários ('+totalC(p)+')</h2>'+
+        '<div class="novo">'+av(eu.nome)+'<div class="novo-campo"><label class="sr" for="novo-c">Escreva um comentário</label><textarea id="novo-c" placeholder="O que você achou desta atualização?"'+(st.erroC?' aria-invalid="true" aria-describedby="erro-c"':'')+'></textarea>'+
+        (st.erroC?'<p class="erro-campo" id="erro-c">'+ico('error')+'Escreva algo antes de publicar.</p>':'')+
+        '<div class="novo-rodape"><span class="dica">Ctrl + Enter também publica</span><button class="btn-pri" id="publicar">Publicar comentário</button></div></div></div>'+
+        (p.coments.length?'<ul class="lista-c">'+p.coments.map(function(c){return coment(p,c,false)}).join('')+'</ul>':'<p class="sem-c">Ainda não há comentários. Conte o que você achou.</p>')+
+      '</section></article>';
+    if(rascunho&&$('novo-c'))$('novo-c').value=rascunho;
+    document.title=p.titulo+' · Atualizações e-Ship';
+    if(foco){var f=$(foco);if(f)f.focus({preventScroll:foco!=='art-tit'})}
+  }
+
+  function trocar(mostra,esconde){
+    esconde.hidden=true; mostra.classList.add('entrando'); mostra.hidden=false;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){mostra.classList.remove('entrando')})});
+  }
+  function marcar(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
+  function abrir(id,gatilho){
+    fecharSug(); fecharMenu();
+    st.aberto=id; st.respAberta=null; st.erroC=false; ultimoGatilho=gatilho||null;
+    renderArtigo();
+    if(!$('vista-artigo').hidden){window.scrollTo(0,0)}else{trocar($('vista-artigo'),$('vista-lista'));window.scrollTo(0,0)}
+    $('art-tit').focus({preventScroll:true});
+    marcar('post-'+id);
+  }
+  function voltarLista(){
+    if($('vista-artigo').hidden){renderLista();return}
+    st.aberto=null; renderLista(); trocar($('vista-lista'),$('vista-artigo'));
+    document.title='Atualizações e-Ship'; marcar('');
+    var g=ultimoGatilho&&document.querySelector('[data-abrir="'+ultimoGatilho+'"]');
+    if(g){g.focus({preventScroll:true});g.closest('.post').scrollIntoView({block:'center'})}else window.scrollTo(0,0);
+  }
+  function navAtual(){
+    document.querySelectorAll('.nav-it').forEach(function(b){b.removeAttribute('aria-current')});
+    var alvo=st.salvos?$('nav-salvos'):document.querySelector('.nav-it[data-sistema="'+st.sistema+'"]');
+    if(alvo)alvo.setAttribute('aria-current','page');
+  }
+  function irPara(sistema,aba){
+    st.salvos=false; st.sistema=sistema; if(aba)selAba(aba,true); navAtual();
+    if(!$('vista-artigo').hidden)voltarLista(); else{fadeLista();window.scrollTo({top:0,behavior:reduz?'auto':'smooth'})}
+  }
+  function selAba(a,semRender){
+    st.aba=a;
+    document.querySelectorAll('.aba').forEach(function(b){var on=b.dataset.aba===a;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+    if(!semRender)fadeLista();
+  }
+
+  // ---------- menu mobile ----------
+  function abrirMenu(){$('lado').classList.add('aberto');$('nav-fundo').hidden=false;$('btn-menu').setAttribute('aria-expanded','true');setTimeout(function(){$('fechar-menu').focus()},50)}
+  function fecharMenu(volta){if(!$('lado').classList.contains('aberto'))return;$('lado').classList.remove('aberto');$('nav-fundo').hidden=true;$('btn-menu').setAttribute('aria-expanded','false');if(volta)$('btn-menu').focus()}
+  $('btn-menu').addEventListener('click',abrirMenu);
+  $('fechar-menu').addEventListener('click',function(){fecharMenu(true)});
+  $('nav-fundo').addEventListener('click',function(){fecharMenu(true)});
+
+  // ---------- busca ----------
+  var cb=$('campo-busca'), sug=$('sugestoes'), sIdx=-1;
+  function fecharSug(){sug.hidden=true;cb.setAttribute('aria-expanded','false');cb.removeAttribute('aria-activedescendant');sIdx=-1}
+  function mostrarSug(){
+    var t=cb.value.toLowerCase().trim();
+    if(!t){fecharSug();return}
+    var e=posts.filter(function(p){return bate(p,t)}).slice(0,5);
+    sug.innerHTML=e.length?e.map(function(p,i){return '<li role="option" id="sg-'+i+'" aria-selected="false"><button tabindex="-1" data-abrir="'+p.id+'"><b>'+p.titulo+'</b><span>'+p.resumo+'</span></button></li>'}).join(''):'<li class="vazio-s" role="option" aria-disabled="true">Nenhuma atualização encontrada para “'+esc(t)+'”.</li>';
+    sug.hidden=false; cb.setAttribute('aria-expanded','true'); sIdx=-1;
+  }
+  function moverSug(d){
+    var it=sug.querySelectorAll('[role=option] button'); if(!it.length)return;
+    sIdx=(sIdx+d+it.length)%it.length;
+    it.forEach(function(b,i){b.classList.toggle('foco',i===sIdx);b.parentNode.setAttribute('aria-selected',i===sIdx)});
+    cb.setAttribute('aria-activedescendant','sg-'+sIdx);
+  }
+  function aplicarBusca(){st.termo=cb.value.toLowerCase().trim();fecharSug();if(!$('vista-artigo').hidden)voltarLista();else fadeLista()}
+  cb.addEventListener('input',function(){$('limpar-x').hidden=!cb.value;st.termo=cb.value.toLowerCase().trim();if($('vista-artigo').hidden)renderLista();mostrarSug()});
+  cb.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){e.preventDefault();if(sug.hidden)mostrarSug();moverSug(1)}
+    else if(e.key==='ArrowUp'){e.preventDefault();moverSug(-1)}
+    else if(e.key==='Enter'){e.preventDefault();var it=sug.querySelectorAll('[role=option] button');if(sIdx>-1&&it[sIdx])abrir(+it[sIdx].dataset.abrir);else aplicarBusca()}
+    else if(e.key==='Escape'){if(!sug.hidden)fecharSug();else if(cb.value){limparBusca()}}
+  });
+  function limparBusca(){cb.value='';st.termo='';$('limpar-x').hidden=true;fecharSug();fadeLista();cb.focus()}
+  $('limpar-x').addEventListener('click',limparBusca);
+
+  // ---------- modal ----------
+  var modalVolta=null;
+  function abrirModal(p,origem){
+    p.compart++; modalVolta=origem;
+    var base='';try{base=location.href.split('#')[0]}catch(e){}
+    if(!/^https?:/.test(base))base='https://treinamento.eship.com.br/atualizacoes';
+    $('campo-link').value=base+'#post-'+p.id;
+    $('modal').hidden=false; $('btn-copiar').focus(); atualizar();
+  }
+  function fecharModal(){$('modal').hidden=true;if(modalVolta&&document.body.contains(modalVolta))modalVolta.focus()}
+  $('fechar-modal').addEventListener('click',fecharModal);
+  $('modal').addEventListener('click',function(e){if(e.target===$('modal'))fecharModal()});
+  $('btn-copiar').addEventListener('click',function(){
+    var v=$('campo-link').value, b=$('btn-copiar');
+    function ok(){b.innerHTML=ico('check')+'<span>Copiado</span>';toast('Link copiado.');setTimeout(function(){b.innerHTML=ico('content_copy')+'<span>Copiar</span>'},1800)}
+    function manual(){$('campo-link').select();toast('Selecionei o link. Use Ctrl + C para copiar.')}
+    try{navigator.clipboard.writeText(v).then(ok,manual)}catch(e){manual()}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){if(!$('modal').hidden){fecharModal();return}fecharMenu(true)}
+    if(e.key==='Tab'&&!$('modal').hidden){
+      var f=[].slice.call($('modal').querySelectorAll('button,input')), pri=f[0], ult=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===pri){e.preventDefault();ult.focus()}else if(!e.shiftKey&&document.activeElement===ult){e.preventDefault();pri.focus()}
+    }
+  });
+
+  function atualizar(foco){if(!$('vista-artigo').hidden)renderArtigo(foco);renderLista()}
+  function acharPost(id){return posts.filter(function(p){return p.id===id})[0]}
+  function acharC(id){var p=acharPost(st.aberto);return p&&p.coments.filter(function(c){return c.id===id})[0]}
+  function publicar(){
+    var p=acharPost(st.aberto), t=$('novo-c').value.trim();
+    if(!t){st.erroC=true;renderArtigo('novo-c');return}
+    st.erroC=false; $('novo-c').value='';
+    p.coments.unshift({id:++seq,nome:eu.nome,data:hoje(),texto:t,curtidas:0,curtido:false,resp:[]});
+    atualizar('c-tit'); toast('Comentário publicado.');
+  }
+
+  // ---------- cliques ----------
+  document.addEventListener('click',function(e){
+    var t=e.target, a;
+    if(!t.closest('#busca'))fecharSug();
+    if((a=t.closest('[data-abrir]'))){e.preventDefault();abrir(+a.dataset.abrir,a.closest('.sugestoes')?null:a.dataset.abrir);return}
+    if((a=t.closest('[data-curtir]'))){var p=acharPost(+a.dataset.curtir);p.curtido=!p.curtido;p.curtidas+=p.curtido?1:-1;var lab=a.getAttribute('aria-label');atualizar();focoDe('[data-curtir="'+p.id+'"]',a);return}
+    if((a=t.closest('[data-salvar]'))){var p2=acharPost(+a.dataset.salvar);p2.salvo=!p2.salvo;p2.salvos+=p2.salvo?1:-1;atualizar();focoDe('[data-salvar="'+p2.id+'"]',a);toast(p2.salvo?'Salvo em Salvos.':'Removido de Salvos.');return}
+    if((a=t.closest('[data-compart]'))){abrirModal(acharPost(+a.dataset.compart),a);return}
+    if((a=t.closest('[data-curtir-c]'))){var c=acharC(+a.dataset.curtirC);c.curtido=!c.curtido;c.curtidas+=c.curtido?1:-1;renderArtigo();focoDe('[data-curtir-c="'+c.id+'"]');return}
+    if((a=t.closest('[data-responder]'))){var id=+a.dataset.responder;st.respAberta=st.respAberta===id?null:id;renderArtigo(st.respAberta?'resp-'+id:null);if(!st.respAberta)focoDe('[data-responder="'+id+'"]');return}
+    if((a=t.closest('[data-enviar-resp]'))){var c2=acharC(+a.dataset.enviarResp),tx=$('resp-'+c2.id).value.trim();if(!tx){$('resp-'+c2.id).focus();toast('Escreva a resposta antes de enviar.');return}c2.resp=c2.resp||[];c2.resp.push({id:++seq,nome:eu.nome,data:hoje(),texto:tx});st.respAberta=null;atualizar();toast('Resposta publicada.');return}
+    if((a=t.closest('[data-excluir]'))){
+      var p3=acharPost(st.aberto), cid=+a.dataset.excluir, pai=a.dataset.pai?+a.dataset.pai:null, lista, idx, item;
+      if(pai){var cp=acharC(pai);lista=cp.resp}else lista=p3.coments;
+      idx=lista.map(function(x){return x.id}).indexOf(cid); item=lista.splice(idx,1)[0];
+      atualizar('c-tit'); toast(pai?'Resposta excluída.':'Comentário excluído.',function(){lista.splice(idx,0,item);atualizar('c-tit')});return}
+    if(t.closest('#publicar')){publicar();return}
+    if((a=t.closest('[data-ir]'))){var d=a.dataset.ir;if(d==='todos')irPara('todos','novidades');else if(d==='Eventos')irPara('todos','eventos');else irPara(d,'novidades');return}
+    if((a=t.closest('.nav-it[data-sistema]'))){fecharMenu();irPara(a.dataset.sistema);return}
+    if(t.closest('#nav-salvos')){fecharMenu();st.salvos=true;navAtual();if(!$('vista-artigo').hidden)voltarLista();else fadeLista();return}
+    if(t.closest('#nav-perfil')){fecharMenu();toast('O perfil entra numa próxima etapa.');return}
+    if(t.closest('#limpar-busca')){limparBusca();return}
+    if(t.closest('#marca')){cb.value='';st.termo='';$('limpar-x').hidden=true;irPara('todos','novidades');return}
+    if(t.closest('#btn-contato')){toast('Suporte: contato@eship.com.br · (41) 98501-3848');return}
+    if(t.closest('#pular')){e.preventDefault();var alvo=!$('vista-artigo').hidden?$('art-tit'):$('principal');alvo.focus();return}
+  });
+  function focoDe(sel,orig){
+    // mantém o foco no mesmo controle depois de redesenhar (procura a mesma posição na tela)
+    var todos=document.querySelectorAll(sel);if(!todos.length)return;
+    var alvo=todos[0];
+    if(orig&&orig.closest('.fim-art')&&todos[1])alvo=todos[1];
+    alvo.focus({preventScroll:true});
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.target.id==='novo-c'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();publicar();return}
+    if(e.target.id&&e.target.id.indexOf('resp-')===0&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();var b=document.querySelector('[data-enviar-resp="'+e.target.id.slice(5)+'"]');if(b)b.click();return}
+    if(e.target.classList&&e.target.classList.contains('aba')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+      var abas=[].slice.call(document.querySelectorAll('.aba')),i=abas.indexOf(e.target),n=abas[(i+(e.key==='ArrowRight'?1:-1)+abas.length)%abas.length];
+      n.focus();selAba(n.dataset.aba);
+    }
+  });
+  document.querySelectorAll('.aba').forEach(function(b){b.addEventListener('click',function(){selAba(b.dataset.aba)})});
+
+  // link direto para um post (#post-2)
+  function doHash(){var h='';try{h=location.hash}catch(e){}var m=/^#post-(\d+)$/.exec(h);if(m&&acharPost(+m[1]))abrir(+m[1])}
+  window.addEventListener('hashchange',doHash);
+
+  renderLista(); doHash();
+})();
+</script>
+
+</body>
+</html>
