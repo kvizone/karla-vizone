@@ -420,10 +420,10 @@ h1, h2, h3 { font-family: var(--font-title); font-weight: 600; letter-spacing: -
 @media (max-width: 600px) { .prose p:has(> img + img + img) { grid-template-columns: 1fr 1fr; } }
 
 /* outros cases em cards */
-.other-grid { display: grid; gap: var(--s5); }
-@media (min-width: 720px) { .other-grid { grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s4); } }
-@media (min-width: 1000px) { .other-grid { grid-template-columns: repeat(4, 1fr); gap: var(--s4); } }
-.card-other .capa { aspect-ratio: 4 / 3; }
+.other-grid { display: grid; gap: var(--s4); grid-template-columns: 1fr 1fr; }
+@media (min-width: 720px) { .other-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s5) var(--s4); } }
+.card-other .capa { aspect-ratio: 16 / 10; }
+@media (max-width: 719px) { .card-other .card-text, .card-other .tags { display: none; } .card-other .card-title { font-size: 16px; } }
 .card-other .card-title { font-size: 19px; }
 .card-other .card-text { font-size: 15px; }
 .card-other .tags { margin-top: var(--s2); }
@@ -459,3 +459,4 @@ h1, h2, h3 { font-family: var(--font-title); font-weight: 600; letter-spacing: -
 .demo-play-icon { width: 64px; height: 64px; display: grid; place-items: center; background: var(--accent); color: var(--text); font-size: 22px; padding-left: 4px; transition: transform .2s ease; }
 .demo-play:hover .demo-play-icon { transform: scale(1.08); }
 @media (min-width: 900px) { .case-block .prose:has(.demo) { max-width: none; } }
+@media (max-width: 719px) { .card-more .capa { font-size: 15px; } }

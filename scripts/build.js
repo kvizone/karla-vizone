@@ -243,11 +243,12 @@ function gerarHome() {
         </div>
       </a>`;
   const cardJogo = (c) => `
-      <a class="card-game reveal" href="${esc(c.href)}">
+      <a class="card-featured card-other reveal" href="${esc(c.href)}">
         ${capa(c.slug)}
         <div class="card-body">
           <h3 class="card-title">${esc(c.titulo)}</h3>
           <p class="card-text">${esc(c.frase)}</p>
+          ${tagsHtml(["Jogo", "Projeto pessoal"])}
         </div>
       </a>`;
 
@@ -266,11 +267,12 @@ function gerarHome() {
     cards_destaque: destaques.map(cardDestaque).join(""),
     cards_outros: outros.map(linhaOutro).join(""),
     cards_jogos: jogos.map(cardJogo).join("") + `
-      <a class="card-game card-more reveal" href="https://prismo.space" target="_blank" rel="noopener">
+      <a class="card-featured card-other card-more reveal" href="https://prismo.space" target="_blank" rel="noopener">
         <figure class="capa" aria-hidden="true">prismo.space ↗</figure>
         <div class="card-body">
           <h3 class="card-title">Mais jogos na PRISMO</h3>
           <p class="card-text">Robot Runner, The Life Snake e o que mais eu estiver testando.</p>
+          <ul class="tags"><li>Jogos</li><li>PRISMO</li></ul>
         </div>
       </a>`,
     outros_jogos: esc(notaJogos),
