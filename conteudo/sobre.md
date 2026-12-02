@@ -20,7 +20,7 @@ Construo boa parte das minhas ferramentas com IA. Não programo, mas levo ideias
 
 ## Formação
 
-- Tecnólogo em Design, UTFPR (2014 a 2017)
+- Design, UTFPR (2014 a 2017)
 - Tecnólogo em Processos Fotográficos, IFPR (2012 a 2014)
 
 ## Cursos
