@@ -16,12 +16,11 @@ Desenho experiências que ajudam pessoas a entender sistemas complexos, usando d
 
 ## Cases em destaque
 
-### Pesquisa sem verba
-Transformei o que os clientes já tinham escrito em personas que dá pra consultar.
-**372 documentos, 37 personas** [confirmar]
+### População sintética, sem verba de pesquisa
+Transformei documentos de clientes em personas que o time consulta antes de publicar.
+**242 documentos, 3 personas provisórias**
 Tags: Pesquisa · IA aplicada · Produto interno
-[imagem: tela de conversa com a Pops ou o fluxo do motor]
-→ cases/pops.html
+→ cases/populacao-sintetica.html
 
 ### Padronizar sem time de UX
 Um design system que serve à marca, ao site, ao novo WMS e também à IA que produz conteúdo.

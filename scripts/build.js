@@ -22,7 +22,7 @@ const DIR_DOCS = path.join(RAIZ, "docs");
 const SITE_URL = "https://www.prismo.space/karla-vizone/";
 
 // Ordem dos cases (define o "próximo case" no fim de cada página)
-const ORDEM_CASES = ["pops", "design-system", "marca-conteudo", "gerenciador-ia", "trilha-key-user", "mabu", "picking-panic"];
+const ORDEM_CASES = ["populacao-sintetica", "pops", "design-system", "marca-conteudo", "gerenciador-ia", "trilha-key-user", "mabu", "picking-panic"];
 
 // Páginas de texto simples
 const PAGINAS_TEXTO = ["como-eu-penso", "sobre"];
@@ -121,6 +121,20 @@ function capa(slug, base = "") {
         s += `<circle cx="${cx}" cy="${cy}" r="52" ${t} stroke-dasharray="2 5"/>`;
       });
       for (let i = 0; i < 26; i++) s += `<circle cx="${30 + ((i * 53) % 330)}" cy="${30 + ((i * 37) % 230)}" r="1.5" fill="currentColor" opacity=".35"/>`;
+      return s;
+    })(),
+    // documentos que viram três grupos de perfis
+    "populacao-sintetica": (() => {
+      let s = "";
+      for (let i = 0; i < 6; i++) s += `<rect x="40" y="${40 + i * 32}" width="56" height="22" ${t}/>`;
+      [[230, 80], [230, 150], [230, 220]].forEach(([cx, cy], g) => {
+        for (let i = 0; i < 8; i++) {
+          const a = i * 0.8 + g, r = 12 + (i % 3) * 8;
+          s += `<circle cx="${(cx + 40 + Math.cos(a) * r).toFixed(1)}" cy="${(cy + Math.sin(a) * r).toFixed(1)}" r="2.5" fill="currentColor"/>`;
+        }
+        s += `<circle cx="${cx + 40}" cy="${cy}" r="30" ${t} stroke-dasharray="2 4"/>`;
+        s += `<path d="M100 ${70 + g * 70} C 140 ${70 + g * 70}, 150 ${cy}, ${cx + 10} ${cy}" ${t} stroke-dasharray="3 4"/>`;
+      });
       return s;
     })(),
     // grade de componentes
