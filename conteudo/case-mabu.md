@@ -1,6 +1,6 @@
 ---
 titulo: Do post-it ao sistema de pedidos
-subtitulo: Sistema de pedidos e estoque pra um pequeno negócio de impressão 3D
+subtitulo: Sistema de pedidos e estoque para um pequeno negócio de impressão 3D
 tags: [Produto, Pesquisa com usuária, Construído com IA]
 numero_destaque: Em uso real pela dona do negócio
 papel: Product Designer. Pesquisa, fluxo, interface e construção com IA.
@@ -34,7 +34,7 @@ Sem controle, pedido se perdia e o filamento de uma cor acabava no meio da produ
 - Escolha: bloquear o pedido quando falta a cor.
 
 **Simples e em português**
-- Problema: os sistemas completos são em inglês e pensados pra oficinas maiores.
+- Problema: os sistemas completos são em inglês e pensados para oficinas maiores.
 - Escolha: só o essencial, no idioma de quem usa.
 
 ## Resultado
@@ -42,7 +42,7 @@ Sem controle, pedido se perdia e o filamento de uma cor acabava no meio da produ
 [imagem: tela de pedidos e de estoque]
 - Em uso pela dona do negócio, que antes usava post-it.
 - [preencher: depoimento da usuária]
-- [preencher: tempo pra registrar um pedido, pedidos por mês]
+- [preencher: tempo para registrar um pedido, pedidos por mês]
 
 ## Próximo passo
 

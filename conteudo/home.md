@@ -8,13 +8,19 @@ pagina: home
 
 Desenho experiências que ajudam pessoas a entender sistemas complexos, usando design, IA e, quando faz sentido, mecânica de jogo.
 
-12 anos entre design, marketing e educação. Hoje no e-Ship, software de gestão de armazém, cuidando de design system, padrões que pessoas e IA usam, e ferramentas de pesquisa que eu mesma construo. Curitiba, PR.
+12 anos entre design, marketing e educação. No e-Ship, software de gestão de armazém, cuidei do design system, dos padrões que pessoas e IA usam e de ferramentas de pesquisa que eu mesma construí. Na PRISMO, crio jogos para celular.
 
 [Ver cases]
 
 ---
 
 ## Cases em destaque
+
+### Um padrão para criar jogos em série
+Um manual de marca e um guia para IA que fazem cada jogo novo da PRISMO sair rápido e com a mesma cara.
+**12 jogos, 1 manual e 1 guia para IA**
+Tags: Design system · Jogos · IA aplicada
+→ cases/jogos-prismo.html
 
 ### População sintética, sem verba de pesquisa
 Transformei documentos de clientes em personas que o time consulta antes de publicar.
@@ -24,9 +30,8 @@ Tags: Pesquisa · IA aplicada · Produto interno
 
 ### Padronizar sem time de UX
 Um design system que serve à marca, ao site, ao novo WMS e também à IA que produz conteúdo.
-**97 componentes, 99 modelos com guia pra IA**
+**111 componentes e 99 modelos com guia para IA**
 Tags: Design system · Marca · IA
-[imagem: página de componentes no Figma]
 → cases/design-system.html
 
 ---
@@ -34,11 +39,11 @@ Tags: Design system · Marca · IA
 ## Outros cases
 
 ### Uma marca que a IA consegue seguir
-Manuais de marca, slides e redes de duas empresas, com guia pra pessoas e IA.
+Manuais de marca, slides e redes de duas empresas, com guia para pessoas e IA.
 Tags: Marca · Conteúdo · IA
 → cases/marca-conteudo.html
 
-### Um quadro de tarefas pra pessoas e IA
+### Um quadro de tarefas para pessoas e IA
 Ferramenta em que o briefing é a interface, com medidor de clareza e entrega comentada.
 Tags: Produto · IA · Gamificação
 → cases/gerenciador-ia.html
@@ -49,20 +54,9 @@ Tags: Design instrucional · Fluxo · Protótipo
 → cases/trilha-key-user.html
 
 ### Do post-it ao sistema de pedidos
-Sistema de pedidos e estoque pra um pequeno negócio de impressão 3D.
+Sistema de pedidos e estoque para um pequeno negócio de impressão 3D.
 Tags: Produto · Pesquisa com usuária · Construído com IA
 → cases/mabu.html
-
----
-
-## Projetos paralelos
-
-### Picking Panic
-Um jogo sobre a rotina de expedição num galpão, feito em uma semana com IA.
-[GIF jogando]
-→ cases/picking-panic.html
-
-Outros jogos: Robot Runner, The Life Snake · prismo.space
 
 ---
 

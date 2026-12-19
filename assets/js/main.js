@@ -69,3 +69,10 @@ document.querySelectorAll(".demo").forEach((demo) => {
     fr.addEventListener("load", () => { try { fr.contentWindow.focus(); } catch (e) {} });
   });
 });
+
+// Capas animadas: pausam quando saem da tela, para não gastar bateria
+if ("IntersectionObserver" in window) {
+  const obsCapa = new IntersectionObserver((entradas) =>
+    entradas.forEach((e) => e.target.classList.toggle("pausa", !e.isIntersecting)), { rootMargin: "60px" });
+  document.querySelectorAll(".capa-arte").forEach((c) => obsCapa.observe(c));
+}

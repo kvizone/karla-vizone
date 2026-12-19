@@ -5,7 +5,7 @@ descricao: Trajetória, formação e contato de Karla Vizone, Product Designer e
 
 # Sobre
 
-Sou designer há 12 anos e passei boa parte desse tempo na fronteira entre design, educação e tecnologia. Comecei em studios e agências, com marca, interfaces e marketing digital. Depois fui pra educação, onde aprendi a transformar conteúdo difícil em algo que as pessoas entendem e usam. Hoje, no e-Ship, junto as duas coisas num produto complexo: um software de gestão de armazém.
+Sou designer há 12 anos e passei boa parte desse tempo na fronteira entre design, educação e tecnologia. Comecei em studios e agências, com marca, interfaces e marketing digital. Depois fui para a educação, onde aprendi a transformar conteúdo difícil em algo que as pessoas entendem e usam. No e-Ship, juntei as duas coisas num produto complexo: um software de gestão de armazém. Na PRISMO, minha marca de jogos, crio jogos para celular com um padrão que a IA consegue seguir.
 
 Construo boa parte das minhas ferramentas com IA. Não programo, mas levo ideias até o ar, escrevo as regras, reviso o que é gerado e cuido da experiência.
 
@@ -13,7 +13,7 @@ Construo boa parte das minhas ferramentas com IA. Não programo, mas levo ideias
 
 | Período | Empresa | Papel |
 | --- | --- | --- |
-| out. 2025 a hoje | e-Ship, software de gestão de armazém | Designer de Produto e Marca |
+| out. 2025 a dez. 2026 | e-Ship, software de gestão de armazém | Designer de Produto e Marca |
 | jun. 2024 a ago. 2025 | PUCPR | Analista de Tecnologia Educacional |
 | set. 2019 a ago. 2021 | AltoQi Education | Designer e Analista de Tecnologia |
 | 2014 a hoje | Studios e agências | Designer de UX/UI, marca e marketing digital |

@@ -15,18 +15,18 @@ Os clientes da e-Ship aprendem a usar o sistema numa plataforma de cursos. O con
 
 ## Problema
 
-Sem trilha, cada pessoa estudava o que achava, e a empresa não tinha como saber quem estava pronto pra ser o usuário de referência dentro do cliente.
+Sem trilha, cada pessoa estudava o que achava, e a empresa não tinha como saber quem estava pronto para ser o usuário de referência dentro do cliente.
 
 ## O que eu fiz
 
 1. **Separei o essencial do avançado:** uma trilha obrigatória, Key User Start, em 4 módulos.
 2. **Criei uma certificação opcional,** Key User Pro, com conteúdos livres e prova no fim.
 3. **Transformei as regras em fluxo:** aprovado ganha certificado; reprovado só pode refazer a prova depois de 6 meses.
-4. **Montei um protótipo navegável em HTML,** sem backend, pra gestão aprovar a navegação antes de qualquer desenvolvimento.
+4. **Montei um protótipo navegável em HTML,** sem backend, para a gestão aprovar a navegação antes de qualquer desenvolvimento.
 
 ## O protótipo
 
-Montei a LXP em HTML pra gestão aprovar a navegação antes de ir pro desenvolvimento. Roda local, sem servidor, já com os componentes do design system.
+Montei a LXP em HTML para a gestão aprovar a navegação antes de ir para o desenvolvimento. Roda local, sem servidor, já com os componentes do design system.
 
 [demo: ../assets/demos/lxp.html | 1440 | LXP e-Ship · clique e navegue]
 
@@ -36,7 +36,7 @@ Montei a LXP em HTML pra gestão aprovar a navegação antes de ir pro desenvolv
 - Problema: uma trilha longa e obrigatória afasta quem só precisa do básico.
 - Escolha: 4 módulos obrigatórios e o resto como certificação.
 
-**Prazo de 6 meses pra refazer a prova**
+**Prazo de 6 meses para refazer a prova**
 - Problema: sem limite, a prova vira tentativa e erro.
 - Escolha: um intervalo que valoriza o certificado e incentiva estudar antes.
 
@@ -46,7 +46,7 @@ Montei a LXP em HTML pra gestão aprovar a navegação antes de ir pro desenvolv
 ## Resultado
 
 [imagem: fluxo da trilha e tela do protótipo]
-- Protótipo navegável pronto pra validar com a gestão. [confirmar status]
+- Protótipo navegável pronto para validar com a gestão. [confirmar status]
 
 Ainda sem lançamento. O que eu acompanharia: quantas pessoas terminam a trilha, quantas tiram a certificação e se cai o número de chamados no suporte depois do curso.
 

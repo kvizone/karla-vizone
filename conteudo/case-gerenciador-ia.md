@@ -1,6 +1,6 @@
 ---
-titulo: Um quadro de tarefas pra pessoas e IA
-subtitulo: Quando passar tarefa pra IA virou gargalo, o briefing virou a interface
+titulo: Um quadro de tarefas para pessoas e IA
+subtitulo: Quando passar tarefa para IA virou gargalo, o briefing virou a interface
 tags: [Produto, IA, Gamificação]
 numero_destaque: Do pedido por chat a um quadro em que pessoas e IA dividem o trabalho
 papel: Product Designer. Defini o problema, desenhei e testei. Construído com IA.
@@ -11,22 +11,22 @@ ferramentas: Claude, HTML, banco de dados do próprio artefato
 
 ## Contexto
 
-Eu passava tarefas pra IA pelo chat. Funcionava, mas cada pedido virava uma conversa longa: faltava contexto, a IA perguntava, eu explicava, ela entregava algo diferente do que eu queria.
+Eu passava tarefas para IA pelo chat. Funcionava, mas cada pedido virava uma conversa longa: faltava contexto, a IA perguntava, eu explicava, ela entregava algo diferente do que eu queria.
 
 [imagem: o quadro de tarefas aberto no computador]
 
 ## Problema
 
-O pedido mal escrito gerava ida e volta. E não havia um lugar pra ver o que estava com a IA, o que precisava da minha aprovação e o que já tinha saído.
+O pedido mal escrito gerava ida e volta. E não havia um lugar para ver o que estava com a IA, o que precisava da minha aprovação e o que já tinha saído.
 
 ## O que eu fiz
 
-1. **Testei primeiro no Trello,** pra validar o fluxo antes de construir.
+1. **Testei primeiro no Trello,** para validar o fluxo antes de construir.
 2. **Construí um quadro próprio,** acessível pelo celular, com os dados guardados num banco que a IA também lê e escreve.
-3. **Desenhei as colunas pelo fluxo real:** Backlog, Pronto pra começar, Com a IA, Aprovar, Ajustar, Concluído.
+3. **Desenhei as colunas pelo fluxo real:** Backlog, Pronto para começar, Com a IA, Aprovar, Ajustar, Concluído.
 4. **Fiz um medidor de clareza:** um código de barras que se completa conforme o card ganha o que a IA precisa (onde está o arquivo, como saber que ficou pronto, uma tarefa por card).
 5. **Coloquei comentários no card:** a IA deixa o resumo do que fez, e a pessoa aprova ou pede ajuste.
-6. **Levei pro time:** uma versão pro marketing da e-Ship, com o nome de quem comentou e responsável por pessoa ou IA.
+6. **Levei para o time:** uma versão para o marketing da e-Ship, com o nome de quem comentou e responsável por pessoa ou IA.
 
 ## Decisões
 
@@ -65,4 +65,4 @@ O pedido mal escrito gerava ida e volta. E não havia um lugar pra ver o que est
 
 ## Próximo passo
 
-Rodadas automáticas em horários definidos e uma ficha por projeto, pra cada card ficar ainda mais curto.
+Rodadas automáticas em horários definidos e uma ficha por projeto, para cada card ficar ainda mais curto.

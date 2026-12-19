@@ -1,6 +1,6 @@
 ---
 titulo: Pesquisa sem verba
-subtitulo: Como transformei o que os clientes já tinham escrito em personas que dá pra consultar
+subtitulo: Como transformei o que os clientes já tinham escrito em personas que dá para consultar
 tags: [Pesquisa, IA aplicada, Produto interno]
 numero_destaque: 372 documentos viraram 37 personas consultáveis [confirmar]
 papel: Product Designer. Idealizei, especifiquei, revisei e testei. O código foi escrito com IA (Cursor).
@@ -11,9 +11,9 @@ ferramentas: Cursor, Claude, Python, Figma
 
 ## Contexto
 
-A e-Ship vende um sistema de gestão de armazém pra operações logísticas. O marketing e o produto precisam entender quem são os clientes pra decidir o que comunicar e o que priorizar. Só que a empresa não tem verba nem time de pesquisa.
+A e-Ship vende um sistema de gestão de armazém para operações logísticas. O marketing e o produto precisam entender quem são os clientes para decidir o que comunicar e o que priorizar. Só que a empresa não tem verba nem time de pesquisa.
 
-Ao mesmo tempo, os clientes já falavam muito: atendimentos, materiais, conversas de suporte, documentos de implantação. Esse conteúdo estava espalhado e ninguém olhava pra ele como pesquisa.
+Ao mesmo tempo, os clientes já falavam muito: atendimentos, materiais, conversas de suporte, documentos de implantação. Esse conteúdo estava espalhado e ninguém olhava para ele como pesquisa.
 
 ## Problema
 
@@ -30,9 +30,9 @@ Sem pesquisa, as decisões de conteúdo e de interface eram tomadas no achismo. 
 1. **Juntei o material que já existia.** Foram 252 documentos de clientes, de várias fontes. [confirmar]
 2. **Anonimizei antes de qualquer outra etapa.** Nenhum nome, telefone ou dado pessoal segue adiante no processo.
 3. **Extraí padrões de comportamento,** não perfis de pessoas: dores, critérios de decisão, barreiras, visão de mercado. Foram mais de 4 mil padrões. [confirmar]
-4. **Agrupei os padrões em perfis** e gerei uma população de 100 clientes sintéticos, que dá pra consultar como se fossem entrevistados. [confirmar]
-5. **Transformei o projeto num motor que serve pra qualquer negócio.** Separei o que nunca muda (o motor) do que muda por cliente (a configuração). Assim, ele pode ser usado por uma loja, um restaurante ou uma clínica, não só pela e-Ship.
-6. **Criei uma segunda população com conhecimento de design e marketing,** que uso pra criticar peças e propostas antes de mostrar. Chamei de Pops.
+4. **Agrupei os padrões em perfis** e gerei uma população de 100 clientes sintéticos, que dá para consultar como se fossem entrevistados. [confirmar]
+5. **Transformei o projeto num motor que serve para qualquer negócio.** Separei o que nunca muda (o motor) do que muda por cliente (a configuração). Assim, ele pode ser usado por uma loja, um restaurante ou uma clínica, não só pela e-Ship.
+6. **Criei uma segunda população com conhecimento de design e marketing,** que uso para criticar peças e propostas antes de mostrar. Chamei de Pops.
 
 [imagem: tela de conversa com a Pops ou o fluxo do motor]
 
@@ -41,17 +41,17 @@ Sem pesquisa, as decisões de conteúdo e de interface eram tomadas no achismo. 
 **Anonimizar primeiro, extrair depois**
 - Problema: os documentos tinham dados pessoais de clientes.
 - Escolha: a anonimização acontece antes de qualquer extração, numa camada própria.
-- O que descartei: remover dados só no resultado final. Num teste, um nome que se repetia em vários documentos vazou pra um rascunho gerado. Mudei a ordem do processo e criei um teste que impede esse erro de voltar.
+- O que descartei: remover dados só no resultado final. Num teste, um nome que se repetia em vários documentos vazou para um rascunho gerado. Mudei a ordem do processo e criei um teste que impede esse erro de voltar.
 
 **Padrões de comportamento em vez de copiar pessoas**
-- Problema: copiar clientes reais seria antiético e inútil pra decisão.
+- Problema: copiar clientes reais seria antiético e inútil para decisão.
 - Escolha: extrair padrões e gerar indivíduos sintéticos a partir deles.
 - O que descartei: uma persona por cliente.
 
 **Diversidade de verdade, não inventada**
 - Problema: na primeira versão, todos os perfis tinham os mesmos objetivos. A diversidade entre eles era zero.
 - Escolha: ampliar o que é extraído (visão de mercado, perfil profissional) e permitir várias personas por grupo.
-- Resultado: a diversidade dentro de cada persona saiu de 0 pra 0,08, e os perfis passaram a ter dores e objetivos diferentes. [confirmar]
+- Resultado: a diversidade dentro de cada persona saiu de 0 para 0,08, e os perfis passaram a ter dores e objetivos diferentes. [confirmar]
 
 **Uma persona só nasce com evidência**
 - Problema: uma persona podia surgir de um único documento.
@@ -74,7 +74,7 @@ Sem pesquisa, as decisões de conteúdo e de interface eram tomadas no achismo. 
 - [exemplo real de uso: uma decisão ou peça que mudou por causa da Pops]
 - [exemplo real de uso 2]
 
-Ainda não tenho métrica de impacto no negócio. O que vou acompanhar: tempo pra preparar uma proposta, quantas rodadas de ajuste uma peça leva e se as peças criticadas pela Pops performam melhor.
+Ainda não tenho métrica de impacto no negócio. O que vou acompanhar: tempo para preparar uma proposta, quantas rodadas de ajuste uma peça leva e se as peças criticadas pela Pops performam melhor.
 
 ## Aprendizados
 
@@ -84,4 +84,4 @@ Ainda não tenho métrica de impacto no negócio. O que vou acompanhar: tempo pr
 
 ## Próximo passo
 
-Transformar a Pops numa skill que roda no Claude, no Cursor e em outras IAs, pra que outras pessoas possam usar.
+Transformar a Pops numa skill que roda no Claude, no Cursor e em outras IAs, para que outras pessoas possam usar.

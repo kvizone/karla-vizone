@@ -17,16 +17,16 @@ Trabalhar com software de logística me fez conhecer a rotina de um galpão: rec
 ## Como funciona
 
 - Um turno sem fim: cada pedido chega como um ticket, e você corre pelo galpão coletando os itens.
-- Pontuação e ranking pra competir com os colegas, com "Funcionário da semana" na tela inicial.
+- Pontuação e ranking para competir com os colegas, com "Funcionário da semana" na tela inicial.
 - Mensagens com humor, no meu jeito de escrever.
 
-[demo: ../assets/demos/picking-panic/index.html | 0 | Picking Panic · clique pra jogar]
+[demo: ../assets/demos/picking-panic/index.html | 0 | Picking Panic · clique para jogar]
 [Jogar] → [preencher: link]
 
 ## O que esse projeto mostra
 
 - Transformo um domínio complexo, a operação de um armazém, numa experiência que qualquer pessoa entende em segundos.
-- Levo uma ideia até o ar sozinha, usando IA pra construir.
+- Levo uma ideia até o ar sozinha, usando IA para construir.
 
 ## Próximas fases
 

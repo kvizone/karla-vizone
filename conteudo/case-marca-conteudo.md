@@ -1,6 +1,6 @@
 ---
 titulo: Uma marca que a IA consegue seguir
-subtitulo: Manuais de marca, apresentações e redes de duas empresas, com modelos prontos e guia pra pessoas e IA
+subtitulo: Manuais de marca, apresentações e redes de duas empresas, com modelos prontos e guia para pessoas e IA
 tags: [Marca, Conteúdo, IA]
 numero_destaque: 33 páginas de manual e 99 modelos de conteúdo
 capa: assets/images/marca-logo.jpg
@@ -24,9 +24,9 @@ Cada peça saía de um jeito. A IA ajudava a ir mais rápido, mas inventava padr
 
 1. **Escrevi o manual de marca da e-Ship,** versão 1.2, com 22 páginas: posicionamento, tom de voz, 8 versões do logo, 12 cores da paleta e 4 de apoio, 3 famílias de fonte, foto e elementos gráficos.
 2. **Separei a identidade da SHL,** com manual próprio de 11 páginas: 4 versões da logo, 9 cores com contraste testado e a Poppins como fonte única.
-3. **Montei 35 modelos de slide** pro deck padrão da e-Ship, do kickoff à proposta comercial, com espaço marcado pra foto e print.
-4. **Criei os modelos das redes:** 20 carrosséis e 10 capas de reels pra e-Ship, 13 stories, 7 carrosséis e 8 capas de reels pra SHL.
-5. **Escrevi um guia pra cada formato,** sempre com as mesmas 6 partes: formato, qual modelo usar, cores e tipografia, escrita, checklist antes de publicar e instruções pra IA.
+3. **Montei 35 modelos de slide** para o deck padrão da e-Ship, do kickoff à proposta comercial, com espaço marcado para foto e print.
+4. **Criei os modelos das redes:** 20 carrosséis e 10 capas de reels para a e-Ship, 13 stories, 7 carrosséis e 8 capas de reels para a SHL.
+5. **Escrevi um guia para cada formato,** sempre com as mesmas 6 partes: formato, qual modelo usar, cores e tipografia, escrita, checklist antes de publicar e instruções para IA.
 
 ![Capa do manual de marca da e-Ship](../assets/images/marca-capa.jpg)
 ![Capa do manual de marca da SHL](../assets/images/marca-shl.jpg)
@@ -37,17 +37,17 @@ Cada peça saía de um jeito. A IA ajudava a ir mais rápido, mas inventava padr
 
 **Primeiro o padrão, depois a IA**
 - Problema: sem regra escrita, a IA gera rápido, mas inventa padrões que quase batem com a marca.
-- Escolha: documentar cada regra antes de entregar qualquer modelo pra IA usar.
+- Escolha: documentar cada regra antes de entregar qualquer modelo para IA usar.
 - O que descartei: [preencher]
 
 **Foto real ou etiqueta "TROCAR FOTO"**
-- Problema: a IA tende a gerar imagem pra preencher espaço, e foto inventada de operação logística não convence ninguém.
+- Problema: a IA tende a gerar imagem para preencher espaço, e foto inventada de operação logística não convence ninguém.
 - Escolha: todo modelo vem com uma etiqueta no lugar da foto. Ou entra foto real, ou a etiqueta fica até alguém trocar.
 - O que descartei: banco de imagem genérico.
 
 **Duas marcas, dois manuais**
 - Problema: [preencher: por que a SHL precisava de identidade própria]
-- Escolha: identidade própria pra SHL, com outra paleta e outra fonte, mas a mesma estrutura de guia.
+- Escolha: identidade própria para a SHL, com outra paleta e outra fonte, mas a mesma estrutura de guia.
 
 ## Os modelos
 
@@ -60,7 +60,7 @@ Cada peça saía de um jeito. A IA ajudava a ir mais rápido, mas inventava padr
 
 ## Onde entrou a IA
 
-- Cada guia tem uma parte só pra IA: o que ela pode fazer (rascunho, variação, revisão) e o que não pode (logo, foto, dado).
+- Cada guia tem uma parte só para IA: o que ela pode fazer (rascunho, variação, revisão) e o que não pode (logo, foto, dado).
 - Uso IA na edição dos carrosséis com motion.
 - **Onde ela não entra:** a identidade, as regras e a revisão final antes de publicar.
 
@@ -72,4 +72,4 @@ Cada peça saía de um jeito. A IA ajudava a ir mais rápido, mas inventava padr
 
 ## Próximo passo
 
-Transformar a parte de IA dos guias num capítulo próprio dos dois manuais, com prompts base aprovados pra cada formato.
+Transformar a parte de IA dos guias num capítulo próprio dos dois manuais, com prompts base aprovados para cada formato.

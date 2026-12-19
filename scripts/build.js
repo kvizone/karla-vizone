@@ -10,6 +10,7 @@ const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
 const { marked } = require("marked");
+const capaAnimada = require("./capas");
 
 const RASCUNHO = process.argv.includes("--rascunho");
 
@@ -22,7 +23,9 @@ const DIR_DOCS = path.join(RAIZ, "docs");
 const SITE_URL = "https://www.prismo.space/karla-vizone/";
 
 // Ordem dos cases (define o "próximo case" no fim de cada página)
-const ORDEM_CASES = ["populacao-sintetica", "pops", "design-system", "marca-conteudo", "gerenciador-ia", "trilha-key-user", "mabu", "picking-panic"];
+const ORDEM_CASES = ["jogos-prismo", "populacao-sintetica", "design-system", "marca-conteudo", "gerenciador-ia", "trilha-key-user", "mabu"];
+// Páginas que continuam no ar, mas fora da sequência de "próximo case"
+const CASES_AVULSOS = ["pops", "picking-panic"];
 
 // Páginas de texto simples
 const PAGINAS_TEXTO = ["como-eu-penso", "sobre"];
@@ -105,6 +108,8 @@ function shell(base, titulo, descricao, corpoTpl, extras, canonical) {
 /* ---------- capas desenhadas (SVG, uma por case) ---------- */
 
 function capa(slug, base = "") {
+  const animada = capaAnimada(slug);
+  if (animada) return animada;
   const img = capaImagem(slug);
   if (img) return `<figure class="capa capa-foto"><img src="${base}${img}" alt="" loading="lazy"></figure>`;
   const t = 'stroke="currentColor" fill="none" stroke-width="1.5"';
@@ -236,7 +241,7 @@ function gerarHome() {
   const cardDestaque = (c, i) => {
     const numero = c.numero && !temPendencia(c.numero) ? `<p class="card-metric">${mdInline(c.numero)}</p>` : "";
     return `
-      <a class="card-featured reveal" href="${esc(c.href)}">
+      <a class="card-featured${i === 0 ? " card-wide" : ""} reveal" href="${esc(c.href)}">
         ${capa(c.slug)}
         <div class="card-body">
           <p class="card-index">0${i + 1}</p>
@@ -280,15 +285,7 @@ function gerarHome() {
     apoio: esc(heroL[3].replace(/\s*Curitiba, PR\.?$/, "")),
     cards_destaque: destaques.map(cardDestaque).join(""),
     cards_outros: outros.map(linhaOutro).join(""),
-    cards_jogos: jogos.map(cardJogo).join("") + `
-      <a class="card-featured card-other card-more reveal" href="https://prismo.space" target="_blank" rel="noopener">
-        <figure class="capa" aria-hidden="true">prismo.space ↗</figure>
-        <div class="card-body">
-          <h3 class="card-title">Mais jogos na PRISMO</h3>
-          <p class="card-text">Robot Runner, The Life Snake e o que mais eu estiver testando.</p>
-          <ul class="tags"><li>Jogos</li><li>PRISMO</li></ul>
-        </div>
-      </a>`,
+    cards_jogos: jogos.map(cardJogo).join(""),
     outros_jogos: esc(notaJogos),
     como_eu_penso_texto: esc(penso),
     contato,
@@ -351,7 +348,7 @@ function corpoCase(content) {
 function gerarCase(slug) {
   const { data, content } = lerCase(slug);
   const i = ORDEM_CASES.indexOf(slug);
-  const prox = lerCase(ORDEM_CASES[(i + 1) % ORDEM_CASES.length]);
+  const prox = lerCase(ORDEM_CASES[i < 0 ? 0 : (i + 1) % ORDEM_CASES.length]);
   const numero = data.numero_destaque && (RASCUNHO || !temPendencia(data.numero_destaque)) ? mdInline(String(data.numero_destaque)) : "";
   const proximo = `
       <a class="next-card" href="${prox.slug}.html">
@@ -394,5 +391,6 @@ copiarPasta(DIR_ASSETS, path.join(DIR_DOCS, "assets"));
 escrever(path.join(DIR_DOCS, ".nojekyll"), "");
 gerarHome();
 ORDEM_CASES.forEach(gerarCase);
+CASES_AVULSOS.forEach(gerarCase);
 PAGINAS_TEXTO.forEach(gerarTexto);
 console.log("\nPronto. Abra docs/index.html no navegador.");
