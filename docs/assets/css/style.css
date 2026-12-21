@@ -16,6 +16,8 @@
   --creme: #FFF6E6;
   --roxo: #7A2EF5;
   --cor: var(--roxo);
+  --r: 20px;      /* cantos arredondados, sem cara de sistema */
+  --r-sm: 12px;
   --font-title: "Inter Tight", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -27,7 +29,6 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-* { border-radius: 0; }
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
 
@@ -103,7 +104,7 @@ h2, h3 { line-height: 1.22; }
 
 .icon-btn {
   width: 40px; height: 40px; display: inline-grid; place-items: center;
-  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+  border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--text);
   cursor: pointer; padding: 0; text-decoration: none; position: relative;
   transition: border-color .15s ease, background .15s ease;
 }
@@ -143,7 +144,7 @@ h2, h3 { line-height: 1.22; }
 .hero-kicker::before { content: ""; width: 24px; height: 1px; background: var(--text); }
 
 .hero-id { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s5); }
-.hero-photo { width: 120px; height: 120px; object-fit: cover; border: 1px solid var(--line); flex: none; }
+.hero-photo { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; flex: none; }
 .hero-name { font-family: var(--font-title); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; margin: 0; }
 .hero-role { color: var(--muted); margin: 2px 0 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
 
@@ -208,7 +209,7 @@ h2, h3 { line-height: 1.22; }
 .card-featured .tags { margin-top: var(--s3); }
 
 .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.tags li { font-size: 12.5px; line-height: 1; color: var(--muted); border: 1px solid var(--line); padding: 6px 8px; }
+.tags li { font-size: 13px; line-height: 1; color: var(--text); background: #EFE4D3; border-radius: 999px; padding: 7px 12px; }
 
 /* ---------- outros cases (linhas) ---------- */
 
@@ -311,15 +312,14 @@ h2, h3 { line-height: 1.22; }
 .prose table { width: 100%; border-collapse: collapse; margin: var(--s3) 0; font-size: 15px; }
 .prose th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; }
 .prose th, .prose td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.prose img { border: 1px solid var(--line); margin: var(--s3) 0; }
+.prose img { border-radius: var(--r-sm); margin: var(--s3) 0; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: var(--s4) 0; }
 .prose code { font-size: .9em; background: var(--bg-soft); padding: 1px 5px; }
 
-.ai-block .prose { background: var(--bg-soft); border: 1px solid var(--line); padding: var(--s4); max-width: none; }
-.ai-block > h2::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--cor); margin-right: 10px; transform: translateY(-1px); }
+.ai-block .prose { background: var(--bg-soft); border-radius: var(--r); padding: var(--s4); max-width: none; }
 
 .decisions { display: grid; gap: var(--s3); max-width: var(--measure); }
-.decision { border: 1px solid var(--line); padding: var(--s3); }
+.decision { background: var(--bg-soft); border-radius: var(--r); padding: var(--s3); }
 .decision h3 { font-size: 20px; margin-bottom: var(--s2); }
 .decision-row { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
 .decision-row p { margin: 0; }
@@ -442,15 +442,14 @@ h2, h3 { line-height: 1.22; }
 .ph-img small { font-size: 13px; line-height: 1.4; max-width: 34ch; }
 .ph-icon { width: 34px; height: 26px; border: 1.5px solid #9a9a9a; position: relative; }
 .ph-icon::before { content: ""; position: absolute; left: 5px; bottom: 4px; width: 10px; height: 8px; border-left: 1.5px solid #9a9a9a; border-top: 1.5px solid #9a9a9a; transform: skew(-30deg); }
-.ph-icon::after { content: ""; position: absolute; right: 5px; top: 4px; width: 5px; height: 5px; background: var(--cor); }
 .prose p:has(> .ph-img) { margin: var(--s4) 0; }
 
 /* demos navegáveis */
-.demo { margin: var(--s4) 0; border: 1px solid var(--text); background: var(--text); }
+.demo { margin: var(--s4) 0; background: var(--text); border-radius: var(--r); overflow: hidden; }
 .prose .demo { max-width: none; }
 .demo-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; color: #bdbdbd; font-size: 13px; }
-.demo-bar i { width: 9px; height: 9px; background: #444; }
-.demo-bar span { margin-left: 8px; color: #fff; }
+.demo-bar i { display: none; }
+.demo-bar span { color: var(--creme); }
 .demo-bar a { margin-left: auto; color: #bdbdbd; text-decoration: none; font-size: 12px; }
 .demo-bar a:hover { color: var(--cor); }
 .demo-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #1c1c1c; }
@@ -461,7 +460,7 @@ h2, h3 { line-height: 1.22; }
   background: repeating-linear-gradient(90deg, #1c1c1c 0 22px, #222 22px 44px); color: #fff; border: 0; cursor: pointer;
   font: 500 16px var(--font-body);
 }
-.demo-play-icon { width: 64px; height: 64px; display: grid; place-items: center; background: var(--preto); color: var(--creme); font-size: 22px; padding-left: 4px; transition: transform .2s ease; }
+.demo-play-icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--preto); color: var(--creme); font-size: 22px; padding-left: 4px; transition: transform .2s ease; }
 .demo-play:hover .demo-play-icon { transform: scale(1.08); }
 @media (min-width: 900px) { .case-block .prose:has(.demo) { max-width: none; } }
 @media (max-width: 719px) { .card-more .capa { font-size: 15px; } }
@@ -660,8 +659,6 @@ h2, h3 { line-height: 1.22; }
 .ilu-passos-6 li b { margin-bottom: 0; }
 
 .site-footer { --cor: var(--verde); }
-.card-index { display: flex; align-items: center; gap: 8px; }
-.card-index::before { content: ""; width: 10px; height: 10px; background: var(--cor); flex: none; }
 
 /* leitura: espaço entre linhas e blocos */
 .card-body { padding-top: var(--s3); }
@@ -669,9 +666,16 @@ h2, h3 { line-height: 1.22; }
 .card-metric, .case-metric { line-height: 1.9; }
 .card-index { margin-bottom: 12px; }
 .tags { row-gap: 8px; }
-.card-index::before { background: var(--roxo); }
 @media (max-width: 599px) {
   .card-title, .card-wide .card-title { font-size: 22px; }
   .card-other .card-title { font-size: 20px; }
   .card-metric { font-size: 17px; }
 }
+
+/* formas: cantos arredondados em capas, blocos e ilustrações */
+.capa, .case-cover .capa { border-radius: var(--r); overflow: hidden; }
+.ilu-passos { border-radius: var(--r); overflow: hidden; }
+.ilu-config, .ilu-mola { border-radius: var(--r); }
+.ilu-paleta span::before { border-radius: var(--r-sm); }
+.barra-trilho, .barra-cheia { border-radius: 999px; }
+.pendente { border-radius: 6px; }
