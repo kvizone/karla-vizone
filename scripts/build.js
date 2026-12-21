@@ -32,7 +32,8 @@ const COR_CASE = {
   "jogos-prismo": "azul", "populacao-sintetica": "amarelo", "design-system": "verde", "marca-conteudo": "rosa",
   "gerenciador-ia": "azul", "trilha-key-user": "amarelo", mabu: "verde", pops: "amarelo", "picking-panic": "rosa",
 };
-const corDoCase = (slug) => PALETA[COR_CASE[slug]] || PALETA.azul;
+// destaque único em roxo; o mapa acima fica para quem quiser voltar a ter uma cor por case
+const corDoCase = () => "#7A2EF5";
 
 // Páginas de texto simples
 const PAGINAS_TEXTO = ["como-eu-penso", "sobre"];
