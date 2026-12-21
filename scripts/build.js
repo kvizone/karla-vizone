@@ -26,6 +26,13 @@ const SITE_URL = "https://www.prismo.space/karla-vizone/";
 const ORDEM_CASES = ["jogos-prismo", "populacao-sintetica", "design-system", "marca-conteudo", "gerenciador-ia", "trilha-key-user", "mabu"];
 // Páginas que continuam no ar, mas fora da sequência de "próximo case"
 const CASES_AVULSOS = ["pops", "picking-panic"];
+// Cor de cada case, das 4 cores principais da PRISMO (capa, sublinhado e destaques)
+const PALETA = { azul: "#0134A7", rosa: "#F8135B", amarelo: "#FFB11F", verde: "#53D37E" };
+const COR_CASE = {
+  "jogos-prismo": "azul", "populacao-sintetica": "amarelo", "design-system": "verde", "marca-conteudo": "rosa",
+  "gerenciador-ia": "azul", "trilha-key-user": "amarelo", mabu: "verde", pops: "amarelo", "picking-panic": "rosa",
+};
+const corDoCase = (slug) => PALETA[COR_CASE[slug]] || PALETA.azul;
 
 // Páginas de texto simples
 const PAGINAS_TEXTO = ["como-eu-penso", "sobre"];
@@ -241,7 +248,7 @@ function gerarHome() {
   const cardDestaque = (c, i) => {
     const numero = c.numero && !temPendencia(c.numero) ? `<p class="card-metric">${mdInline(c.numero)}</p>` : "";
     return `
-      <a class="card-featured${i === 0 ? " card-wide" : ""} reveal" href="${esc(c.href)}">
+      <a class="card-featured${i === 0 ? " card-wide" : ""} reveal" style="--cor:${corDoCase(c.slug)}" href="${esc(c.href)}">
         ${capa(c.slug)}
         <div class="card-body">
           <p class="card-index">0${i + 1}</p>
@@ -253,7 +260,7 @@ function gerarHome() {
       </a>`;
   };
   const linhaOutro = (c) => `
-      <a class="card-featured card-other reveal" href="${esc(c.href)}">
+      <a class="card-featured card-other reveal" style="--cor:${corDoCase(c.slug)}" href="${esc(c.href)}">
         ${capa(c.slug)}
         <div class="card-body">
           <h3 class="card-title">${esc(c.titulo)}</h3>
@@ -367,6 +374,7 @@ function gerarCase(slug) {
     capa: capa(slug, "../"),
     corpo: corpoCase(content),
     proximo_case: proximo,
+    cor: corDoCase(slug),
   }, `cases/${slug}.html`);
   escrever(path.join(DIR_DOCS, "cases", `${slug}.html`), limparPendencias(html));
   console.log(`✓ cases/${slug}.html`);
